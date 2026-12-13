@@ -53,6 +53,17 @@ claude plugin install mur-des-idees@mur-des-idees
 
 Then talk to Claude as usual. When you ask it to work on the project, it checks the board, mentions the related ideas in a line or two, and logs its work on their cards. Say "note that for later" and the idea goes on the board.
 
+## What the plugin runs
+
+- **The hook** runs one shell command on each message you send: `echo` of a short reminder text. It reads nothing, writes nothing and reaches no network host.
+- **The skill** only uses Claude's own claude.ai artifact tools, on your account, to:
+  - publish your board page (`board/index.html` and `board/thumb.png` from this plugin);
+  - read and write the board's database;
+  - upload the log screenshots you or Claude add.
+
+  It downloads nothing, installs no package and calls no other service.
+- **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript with no external scripts, fonts or trackers. It talks only to its own artifact database and, when you use it, the browser's speech recognition for dictation.
+
 ## Your data
 
 The board is private: only you can see it unless you share it yourself from claude.ai. Your ideas live in your page's database, on your account. If you share the board, others can read it but cannot change it.
