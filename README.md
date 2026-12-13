@@ -20,6 +20,14 @@ An idea board for Claude Code. You type or dictate an idea. Claude puts it in th
 - **The idea panel**: a wide side panel with the idea, its theme and status, its log and its links. One button opens it as a two-column sheet.
 - **The work log**: each idea has dated work steps with screenshots, optionally shown as before / after pairs. The latest screenshot becomes the card's thumbnail. Click a screenshot to open it full screen. You can zoom (wheel, double-click, + / −) and drag it to look at details.
 - **A skill** that teaches Claude to create your board, read it and keep it up to date.
+- **A method for working with ideas**: a set of guides that Claude reads depending on the situation.
+  - **Capture**: it splits a dictated ramble into clean cards, spots duplicates and ties threads.
+  - **Develop**: it offers variants, real trade-offs, inspirations, risks and a first step.
+  - **Prioritise**: it scores ideas on impact, effort and appetite, and gives the next three things to do.
+  - **Decide**: it records each decision with its reason, so settled questions stay settled.
+  - **Review**: it says where the project stands, what is stalled, and what waits for a decision.
+  - **Brainstorm**: it proposes new ideas that fit your project.
+- **A project brief**: it holds your vision, pillars, constraints, taste and hard « no »s. Claude reads it before any work on ideas, and the board's own suggestions use it too.
 - **A reminder** (hook) that, on each message, reminds Claude to check the board when you work on the project. It works on macOS, Linux and Windows, with or without Git Bash.
 - **Four kinds of project** set the starting themes: a video game, a book or a script, an app or a product, or a bit of everything. You can edit the themes freely.
 
@@ -52,6 +60,13 @@ claude plugin install mur-des-idees@mur-des-idees
 3. Open the link. A welcome screen asks for the language, the project's name and its kind.
 
 Then talk to Claude as usual. When you ask it to work on the project, it checks the board, mentions the related ideas in a line or two, and logs its work on their cards. Say "note that for later" and the idea goes on the board.
+
+You can also ask Claude, for example:
+- "Write the brief for my project"
+- "Develop this idea"
+- "What should I do next?"
+- "Where does the project stand?"
+- "Give me ideas for the combat"
 
 ## What the plugin runs
 

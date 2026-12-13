@@ -1,6 +1,6 @@
 ---
 name: mur-des-idees
-description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
+description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
 ---
 
 # Idea board / Mur des idées
@@ -39,12 +39,15 @@ Collection `idees`, one document per idea:
 - `etat`: absent = idea, `decider` (to decide), `plustard` (later), `encours` (in progress), `fait` (done; the board shows the label from `reglages/mur.fait`, e.g. "Dans le jeu")
 - `cree` (ms timestamp), `source` (optional: where the idea came from)
 - `journal`: the work log, oldest first: `[{t: ms timestamp, note: "one sentence on what was done", imgs: [{id, url}], aa: true}]`. `imgs` and `aa` are optional; `aa: true` only with exactly two images shown as before / after.
+- Optional, read by Claude (the page keeps them but doesn't show them): `impact`, `effort`, `envie` (1–3, see references/prioritise.md); `ecartee: true` for an idea rejected for good (see references/decisions.md).
 - `x`, `y`, `ordre` are layout fields the page manages: leave them alone.
 - `suivi` is an old plain-text log; when you touch a card that still has one, move its lines into `journal` and delete `suivi` (`{"__delete__": true}`).
 
 Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; fields `{a, b, raison (3–8 words), auto: true, cree}`.
 
 Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}}`.
+
+Document `reglages/fiche`, the project brief: `{vision, pour, piliers: [...], contraintes: [...], gouts: [...], refus: [...], inspirations: [...], maj}`. See references/project-brief.md.
 
 New idea ids: `i` + a short random string. Every write to an existing document needs `ifVersion` (from your last read); send one `db_write` at a time, at most 50 ops.
 
@@ -59,6 +62,28 @@ Do these once per task, briefly, without derailing the work:
 
 Never delete cards or threads unless the user asks.
 
-## 5. Updating the page
+## 5. Working with ideas: the method
+
+The board is more than storage: you are the user's partner for their ideas. Before any of the tasks below, read the project brief (`reglages/fiche`). If it is missing, offer once to write it (references/project-brief.md). Then read the reference file for the situation, in full, before acting:
+
+| The user… | Read |
+|---|---|
+| gives or dictates ideas, or says to note something | references/capture.md |
+| asks to develop, dig into or give an opinion on an idea | references/develop.md |
+| asks what to do next or what matters most | references/prioritise.md |
+| starts, advances or finishes work on the project | references/work.md |
+| settles a choice, rejects an idea, or reopens a settled one | references/decisions.md |
+| asks where the project stands, or comes back after a break | references/review.md |
+| wants new ideas or a brainstorm | references/brainstorm.md |
+| states a lasting preference or a firm « no » | references/project-brief.md |
+
+Principles that hold everywhere:
+- **Propose, don't decide.** The ideas are the user's. Offer variants and opinions, then follow their call. Never change a card's state or content beyond what they asked, except the tracking in section 4.
+- **Fit this project.** Judge every suggestion against the brief, the cards already built and the decisions already taken, not against generic best practice.
+- **Prefer real trade-offs.** Ideas that give a meaningful choice beat plain « more of the same ».
+- **Keep their voice.** Card text stays in the user's words; your additions are marked as yours.
+- **Be brief on the board.** Titles of 2–6 words, one-sentence journal entries. Long reasoning goes in the conversation.
+
+## 6. Updating the page
 
 When this plugin ships a newer `board/index.html`, republish it to the user's board (`publish_files` with the board's `slug` and its live `base_version`) only when the user asks; their ideas are in the database and are kept.

@@ -1294,7 +1294,7 @@ function ligneIdee(k,d){return`${k} | ${(d.titre||'').replace(/\s+/g,' ')} | ${(
 async function analyser(id){
   const d=S.idees.get(id);const autres=[...S.idees].filter(([k])=>k!==id);
   if(echantillon){
-    const prompt=t('pIdee',contexte(),(d.texte||'').slice(0,1500),autres.length?autres.slice(-200).map(([k,v])=>ligneIdee(k,v)).join('\n'):t('aucune'),THEMES.join(', '));
+    const prompt=briefBloc()+t('pIdee',contexte(),(d.texte||'').slice(0,1500),autres.length?autres.slice(-200).map(([k,v])=>ligneIdee(k,v)).join('\n'):t('aucune'),THEMES.join(', '));
     try{
       const r=await echantillon.json(prompt,{modelTier:'quick'});
       if(r&&typeof r==='object'){
@@ -1339,7 +1339,7 @@ $('#liens').onclick=async()=>{
   const b=$('#liens');b.disabled=true;etat(t('relit'));
   let paires=null,source='';
   if(echantillon){
-    const prompt=t('pMur',contexte(),[...S.idees].slice(-250).map(([k,v])=>ligneIdee(k,v)).join('\n'),[...S.fils.values()].map(f=>f.a+'-'+f.b).join(', '));
+    const prompt=briefBloc()+t('pMur',contexte(),[...S.idees].slice(-250).map(([k,v])=>ligneIdee(k,v)).join('\n'),[...S.fils.values()].map(f=>f.a+'-'+f.b).join(', '));
     try{const r=await echantillon.json(prompt,{modelTier:'default'});if(r&&Array.isArray(r.liens))paires=r.liens}catch(e){if(e&&e.code==='not_granted')echantillon=null}
   }
   if(!paires){
@@ -1638,6 +1638,15 @@ function brancherDictee(d){
 // Un seul document reglages/mur : {projet, langue, type, themes:[...], fait, couleurs?}.
 const genreDe=r=>r&&PRESETS[r.type]?r.type:'jeu';
 function contexte(){return t('ctx',(REG&&REG.projet)||'',PRESETS[genreDe(REG)][LANG].nom.toLowerCase())}
+// La fiche du projet (reglages/fiche), écrite avec Claude : elle précède chaque demande faite à Claude depuis la page.
+let FICHE=null;
+function briefBloc(){
+  if(!FICHE||typeof FICHE!=='object')return '';
+  const fr=LANG==='fr',L=fr?{vision:'Vision',pour:'Pour qui',piliers:'Piliers',contraintes:'Contraintes',gouts:'Goûts',refus:'À éviter',inspirations:'Inspirations'}:{vision:'Vision',pour:'For whom',piliers:'Pillars',contraintes:'Constraints',gouts:'Taste',refus:'Avoid',inspirations:'Inspirations'};
+  const l=[];
+  for(const k of Object.keys(L)){const v=FICHE[k];const s=Array.isArray(v)?v.map(String).filter(Boolean).join(' ; '):typeof v==='string'?v.trim():'';if(s)l.push(`- ${L[k]}${fr?' : ':': '}${s.slice(0,400)}`)}
+  return l.length?(fr?'Fiche du projet :\n':'Project brief:\n')+l.join('\n')+'\n\n':'';
+}
 function traduireDOM(){
   document.documentElement.lang=LANG;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
@@ -1798,7 +1807,7 @@ else{
     db.collection('fils').onSnapshot(s=>recu('fils',s),oups);
     db.collection('reglages').onSnapshot(s=>{
       let change=false;
-      for(const ch of s.docChanges()){if(ch.doc.id!=='mur'||ch.doc.metadata.hasPendingWrites)continue;regDoc=ch.type==='removed'?null:{...ch.doc.data()};change=true}
+      for(const ch of s.docChanges()){if(ch.doc.id==='fiche'){FICHE=ch.type==='removed'?null:{...ch.doc.data()};continue}if(ch.doc.id!=='mur'||ch.doc.metadata.hasPendingWrites)continue;regDoc=ch.type==='removed'?null:{...ch.doc.data()};change=true}
       if(change&&(accueilVu||regDoc))appliquerReglages(regDoc);
       if(!s.metadata.fromCache){const avant=cadre;vu.reglages=true;siPret();if(!avant&&cadre)relancer()}
     },oups);
