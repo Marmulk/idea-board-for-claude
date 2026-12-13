@@ -320,7 +320,7 @@ header button:not(#reglages):hover,.puces button:hover{background:rgba(120,142,1
 .seg button[aria-pressed=true],#pEtat button[aria-pressed=true],:root .seg button[aria-pressed=true]{background:#24304d;box-shadow:inset 0 0 0 1px rgba(140,165,225,.35)}
 /* Les zones : un cadre au trait de leur couleur, qui luit doucement. */
 .zone rect{fill-opacity:.045;stroke-opacity:.7;stroke-width:1.6;filter:drop-shadow(0 0 10px var(--zc,transparent))}
-.zone text{font:650 34px var(--sf);letter-spacing:-.01em;fill:#eef2fb}
+.zone text{font:650 34px var(--sf);letter-spacing:-.01em;fill:#eef2fb;text-anchor:middle}
 .zone tspan{font:500 22px var(--sf);fill-opacity:.4}
 .zone.vise rect{fill-opacity:.12;stroke-opacity:1;stroke-width:3}
 #mur.resume .zone rect{fill-opacity:.1;stroke-opacity:.8}
@@ -907,8 +907,13 @@ function dessinerZones(){
     }
     const c=couleur(b.t);e.r.setAttribute('fill',c);e.r.setAttribute('stroke',c);e.r.style.setProperty('--zc',c+'55');
     e.r.setAttribute('x',b.x.toFixed(1));e.r.setAttribute('y',b.y.toFixed(1));e.r.setAttribute('width',b.w.toFixed(1));e.r.setAttribute('height',b.h.toFixed(1));
-    e.t.setAttribute('x',(b.x+26).toFixed(1));e.t.setAttribute('y',(b.y+56).toFixed(1));
+    // Le titre de la zone, centré ; s'il est plus large que la zone, il rétrécit pour y tenir.
+    const tx=b.x+b.w/2,ty=b.y+56;
+    e.t.setAttribute('x',tx.toFixed(1));e.t.setAttribute('y',ty.toFixed(1));
     e.t.firstChild.data=b.t;e.s.textContent=' · '+b.ids.length;e.g.classList.toggle('vise',vise===b);
+    if(e.lt!==b.t+b.ids.length+'|'+b.w){e.lt=b.t+b.ids.length+'|'+b.w;e.t.style.fontSize=e.s.style.fontSize='';
+      const lg=e.t.getComputedTextLength(),place=b.w-48;if(!lg)e.lt=null;
+      if(lg>place&&lg>0){const s=place/lg;e.t.style.fontSize=(34*s).toFixed(1)+'px';e.s.style.fontSize=(22*s).toFixed(1)+'px'}}
     if(res){
       // De loin : un grand titre lisible, quelle que soit la distance, mais qui tient dans la zone.
       const n=b.ids.length,trouve=q?b.ids.filter(id=>{const nn=N.get(id);return nn&&!nn.el.classList.contains('eteinte')}).length:n;
