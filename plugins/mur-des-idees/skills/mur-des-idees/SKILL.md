@@ -1,0 +1,64 @@
+---
+name: mur-des-idees
+description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
+---
+
+# Idea board / Mur des idées
+
+The board is a single-page artifact published with the `claude-artifacts` tools (the claude.ai artifacts connector). Its data lives in the artifact's database, so you read and write it with `db_list`, `db_get`, `db_query` and `db_write`, and the user sees changes live.
+
+Talk to the user in their own language. Write card text in the board's language (`reglages/mur.langue`).
+
+## 1. Find the board
+
+Look for the board's slug in your durable notes for this project (your memory, or a line such as `Idea board: <slug>` in the project's CLAUDE.md). If there is none, call `list_artifacts` with `query` "Mur des idées", then "Idea board", and confirm with the user which one is theirs. If they have none, create one (section 2) only when they want one.
+
+Once you know the slug, record it in those durable notes so the next session finds it.
+
+## 2. Create a board
+
+1. Read the `guide` topic `pages` once if you have not this session.
+2. Publish with `publish_files`: `index.html` and `thumb.png` from `${CLAUDE_SKILL_DIR}/board/`. Title: "Mur des idées" for a French speaker, "Idea board" otherwise. Icon: `lightbulb`.
+   The plugin folder is usually outside the working folder, and the client only attaches files the session may read. So first copy the two files into a new temporary folder inside the working folder (e.g. `.mur-des-idees-tmp`), publish from there, then delete that folder.
+3. Before declaring anything, tell the user what the page asks for, since its code comes from this plugin and not from them, and declare only after they agree:
+   - `db`: keeps their ideas, threads and settings in the artifact's database (only they can write; anyone they share it with can read);
+   - `sample`: lets the page ask Claude for a title, a theme and links when they pin an idea;
+   - `dictation`: the microphone button;
+   - `assets`: images in the work log.
+   Then `read_declaration`, then `declare_capabilities` with
+   `{"db":{"rules":[{"path":"","read":"view","write":"admin"}]},"dictation":{},"sample":{},"assets":{}}`.
+   Without `db` the board saves nothing; the other three can be left out if the user prefers.
+4. Give the user the link. On first open the page shows a welcome screen (language, project name, kind of project, themes). If the user already told you these, you may write `reglages/mur` yourself instead (see the data model) and the welcome screen is skipped.
+
+The board starts private to the user. Sharing is done by the user from claude.ai; you cannot change who sees it.
+
+## 3. Data model
+
+Collection `idees`, one document per idea:
+- `titre` (2–6 words), `texte` (the idea in full), `theme` (one of the board's themes, or "" for none)
+- `etat`: absent = idea, `decider` (to decide), `plustard` (later), `encours` (in progress), `fait` (done; the board shows the label from `reglages/mur.fait`, e.g. "Dans le jeu")
+- `cree` (ms timestamp), `source` (optional: where the idea came from)
+- `journal`: the work log, oldest first: `[{t: ms timestamp, note: "one sentence on what was done", imgs: [{id, url}], aa: true}]`. `imgs` and `aa` are optional; `aa: true` only with exactly two images shown as before / after.
+- `x`, `y`, `ordre` are layout fields the page manages: leave them alone.
+- `suivi` is an old plain-text log; when you touch a card that still has one, move its lines into `journal` and delete `suivi` (`{"__delete__": true}`).
+
+Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; fields `{a, b, raison (3–8 words), auto: true, cree}`.
+
+Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}}`.
+
+New idea ids: `i` + a short random string. Every write to an existing document needs `ifVersion` (from your last read); send one `db_write` at a time, at most 50 ops.
+
+## 4. While you work on the user's project
+
+Do these once per task, briefly, without derailing the work:
+
+1. **Before starting** a task on their project, read the board (`db_list` on `idees`) and look for ideas related to it. If some are, mention them in one or two lines and offer to fold them in. Skip silently when nothing matches or the request is unrelated to the project.
+2. **Track the work.** When you start on an idea, set its `etat` to `encours` and add a journal entry. When it is done and in the project, set `etat` to `fait` and add a closing entry. One short sentence per entry, in the board's language.
+   Screenshots: when you took screenshots that show the change (before / after, the result), shrink one to three of them to at most 1920 px as JPEG, upload them with `upload_asset` (slug, files with a `.jpg` name), and put each returned `opaque_id` and `url` into the entry's `imgs`. Only key images that show a real change, never every test shot.
+3. **Pin set-aside ideas.** When the user defers an idea ("later", "note it for later", "plus tard"), add it as a new card with `etat: "plustard"`, a fitting theme and, if it clearly relates to existing cards, a thread or two.
+
+Never delete cards or threads unless the user asks.
+
+## 5. Updating the page
+
+When this plugin ships a newer `board/index.html`, republish it to the user's board (`publish_files` with the board's `slug` and its live `base_version`) only when the user asks; their ideas are in the database and are kept.

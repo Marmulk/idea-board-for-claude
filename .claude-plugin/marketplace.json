@@ -1,0 +1,12 @@
+{
+  "name": "mur-des-idees",
+  "description": "The idea board (Mur des idées) for Claude Code, in French and English.",
+  "owner": { "name": "Marmulk" },
+  "plugins": [
+    {
+      "name": "mur-des-idees",
+      "source": "./plugins/mur-des-idees",
+      "description": "A private idea board on claude.ai: themed zones, threads between ideas, a work log with screenshots on each idea, kept up to date by Claude while it works."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# Idea board · Mur des idées
+
+An idea board for Claude Code. You type or dictate an idea. Claude puts it in the zone for its theme and draws a thread to the ideas it goes with. While Claude works on your project, it points out the board ideas that relate to the task, moves their cards to "In progress" and then "Done", and keeps a work log with screenshots on each idea.
+
+> **Also in French.** The board, the welcome screen and the settings come in English and French: pick the language on the welcome screen and change it any time in the settings. *Le mur existe aussi en français.*
+
+![The idea board, with threads shown](docs/board_en.png)
+
+## What's inside
+
+- **The board**: a private page on claude.ai (an artifact) with a dark, studio-style look. It has:
+  - a coloured zone for each theme, with threads between ideas;
+  - a zoom that shows a summary of each zone when you are zoomed out;
+  - a list view, grouped and sorted;
+  - filters by status and theme;
+  - voice dictation and undo.
+
+  Four floating islands keep the board clear from edge to edge.
+- **Statuses**: idea, to decide, later, in progress, done.
+- **The idea panel**: a wide side panel with the idea, its theme and status, its log and its links. One button opens it as a two-column sheet.
+- **The work log**: each idea has dated work steps with screenshots, optionally shown as before / after pairs. The latest screenshot becomes the card's thumbnail. Click a screenshot to open it full screen. You can zoom (wheel, double-click, + / −) and drag it to look at details.
+- **A skill** that teaches Claude to create your board, read it and keep it up to date.
+- **A reminder** (hook) that, on each message, reminds Claude to check the board when you work on the project. It works on macOS, Linux and Windows, with or without Git Bash.
+- **Four kinds of project** set the starting themes: a video game, a book or a script, an app or a product, or a bit of everything. You can edit the themes freely.
+
+![The list view](docs/list_en.png)
+
+## Requirements
+
+- Claude Code with the claude.ai artifacts tools (for example the Code tab of the Claude app, signed in to your claude.ai account).
+
+## Install
+
+In a Claude Code session:
+
+```
+/plugin marketplace add Marmulk/mur-des-idees
+/plugin install mur-des-idees@mur-des-idees
+```
+
+Or from a terminal:
+
+```
+claude plugin marketplace add Marmulk/mur-des-idees
+claude plugin install mur-des-idees@mur-des-idees
+```
+
+## Use
+
+1. Ask Claude: "Make me an idea board for my project" (or, in French, « Fais-moi un mur d'idées pour mon projet »).
+2. Claude creates your page and explains what it uses: its database, dictation, Claude's help to link ideas, and images in the log. It turns these on only with your consent.
+3. Open the link. A welcome screen asks for the language, the project's name and its kind.
+
+Then talk to Claude as usual. When you ask it to work on the project, it checks the board, mentions the related ideas in a line or two, and logs its work on their cards. Say "note that for later" and the idea goes on the board.
+
+## Your data
+
+The board is private: only you can see it unless you share it yourself from claude.ai. Your ideas live in your page's database, on your account. If you share the board, others can read it but cannot change it.
+
+## Licence
+
+[MIT](LICENSE)
