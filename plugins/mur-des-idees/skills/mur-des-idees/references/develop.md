@@ -22,6 +22,7 @@ Answer in the conversation, in this shape. Skip any part that has nothing real t
 - **The real choice**: the trade-off the user has to make. A good idea usually costs something: time, clarity, another feature, or balance. Prefer variants that create meaningful trade-offs over plain « more of the same ».
 - **Inspirations**: works that solved a similar problem, and *what* exactly to take from each. Mechanics and principles, never copying a specific work's content, names or look.
 - **Risks and unknowns**: what could make it fail, and the cheapest test that would tell.
+- **How to make it**: for the recommended variant, the tools that fit this user's machine, budget and Claude plan (see toolkit.md). Say what Claude will do with them, what the user must do themselves, the cost, and how long it should take. Keep it to the needs this idea really has.
 - **First step**: the smallest piece of work that would make the idea real enough to judge.
 
 End with a single question that moves it forward. Examples: « Je pars sur la variante B ? » or « On la garde pour plus tard ? »

@@ -1,6 +1,6 @@
 {
   "name": "mur-des-idees",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Idea board / Mur des idées: a private claude.ai artifact where your ideas sit in themed zones, tied by threads, each with a work log and screenshots that Claude keeps while it works. French and English.",
   "author": { "name": "Marmulk" },
   "license": "MIT",

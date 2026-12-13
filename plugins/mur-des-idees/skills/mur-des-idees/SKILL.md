@@ -1,6 +1,6 @@
 ---
 name: mur-des-idees
-description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
+description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks which tools or software to use to make an idea real, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
 ---
 
 # Idea board / Mur des idées
@@ -47,7 +47,7 @@ Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; f
 
 Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}}`.
 
-Document `reglages/fiche`, the project brief: `{vision, pour, piliers: [...], contraintes: [...], gouts: [...], refus: [...], inspirations: [...], maj}`. See references/project-brief.md.
+Document `reglages/fiche`, the project brief: `{vision, pour, piliers: [...], contraintes: [...], gouts: [...], refus: [...], inspirations: [...], atelier?: {...}, maj}`. See references/project-brief.md; `atelier` (the user's machine, software, connectors, services, Claude plan, budget) is described in references/setup-scan.md.
 
 New idea ids: `i` + a short random string. Every write to an existing document needs `ifVersion` (from your last read); send one `db_write` at a time, at most 50 ops.
 
@@ -76,6 +76,8 @@ The board is more than storage: you are the user's partner for their ideas. Befo
 | asks where the project stands, or comes back after a break | references/review.md |
 | wants new ideas or a brainstorm | references/brainstorm.md |
 | states a lasting preference or a firm « no » | references/project-brief.md |
+| asks which tools, software or services to use, or how to make an idea real | references/toolkit.md (with its catalogues in references/toolkit/) |
+| changed computer or subscriptions, or the brief has no `atelier` when you need it | references/setup-scan.md |
 
 Principles that hold everywhere:
 - **Propose, don't decide.** The ideas are the user's. Offer variants and opinions, then follow their call. Never change a card's state or content beyond what they asked, except the tracking in section 4.
