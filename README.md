@@ -18,6 +18,14 @@ An idea board for Claude Code. You type or dictate an idea. Claude puts it in th
   Four floating islands keep the board clear from edge to edge.
 - **Statuses**: idea, to decide, later, in progress, done.
 - **The idea panel**: a wide side panel with the idea, its theme and status, its log and its links. One button opens it as a two-column sheet.
+- **Develop with Claude**: one button in the idea panel. Claude reads the idea, its linked ideas, the project brief and your setup, then lays out:
+  - the heart of the idea and why it fits;
+  - two or three variants, each with its size and what it changes;
+  - the real choice to make;
+  - the tools that suit your machine and subscriptions;
+  - inspirations, risks, and a first step.
+
+  « Keep this one » writes the chosen variant into the idea.
 - **The work log**: each idea has dated work steps with screenshots, optionally shown as before / after pairs. The latest screenshot becomes the card's thumbnail. Click a screenshot to open it full screen. You can zoom (wheel, double-click, + / −) and drag it to look at details.
 - **A skill** that teaches Claude to create your board, read it and keep it up to date.
 - **A method for working with ideas**: a set of guides that Claude reads depending on the situation.

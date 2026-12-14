@@ -403,6 +403,37 @@ g.actif .fil{stroke-width:3.2;filter:drop-shadow(0 0 7px rgba(140,190,255,.7))}
 .pLiensS .prof{margin:12px 0 0}
 #panneau .panbtns{grid-template-columns:1fr 1fr;margin-top:20px}
 #panneau .panbtns #pSuppr{grid-column:1/-1}
+/* Développer avec Claude : l'idée creusée, rangée sous ses propriétés */
+.pDev{margin-top:22px}
+.pDevH{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#panneau .pDevH h3{margin:0;font:650 14px var(--sf);color:var(--label)}
+#pDevBtn{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;font:600 13px var(--sf);color:#fff;background:linear-gradient(135deg,#9b5de5,#3d8bff);box-shadow:0 0 0 1px rgba(170,150,255,.45),0 4px 16px rgba(110,100,255,.35)}
+#pDevBtn:hover{filter:brightness(1.1)}
+#pDevBtn svg{width:15px;height:15px;flex:none}
+#pDevBtn.charge{cursor:progress;opacity:.85}
+#pDevBtn.charge svg{animation:tourne 1.6s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+#pDevOut h4{margin:16px 0 6px;font:600 12.5px var(--sf);color:var(--sec)}
+.dCoeur{margin:0;padding:10px 12px;border-radius:12px;font:500 15px/1.5 var(--sf);color:var(--label);background:rgba(92,200,255,.07);box-shadow:inset 3px 0 0 var(--cyan)}
+.dTxt,.dV p,.dListe li{margin:0;font:14px/1.5 var(--sf);color:var(--sec)}
+.dVars{display:grid;gap:8px}
+.dV{display:grid;gap:5px;padding:11px 12px;border-radius:12px;background:rgba(120,142,196,.06);box-shadow:inset 0 0 0 1px var(--sep)}
+.dV.retenue{background:rgba(92,200,255,.07);box-shadow:inset 0 0 0 1.5px rgba(92,200,255,.6)}
+.dVh{display:flex;align-items:center;gap:8px}
+.dVh b{font:650 14.5px var(--sf);color:var(--label)}
+.dCout{margin-left:auto;padding:1px 8px;border-radius:99px;font:600 11px var(--sf);color:var(--sec);box-shadow:inset 0 0 0 1px var(--sep);white-space:nowrap}
+.dV p.dChange{color:var(--label);opacity:.85}
+.dRetenir{justify-self:start;margin-top:3px;min-height:28px;padding:0 12px;font:600 12px var(--sf);color:var(--cyan);background:rgba(92,200,255,.08);box-shadow:inset 0 0 0 1px rgba(92,200,255,.35)}
+.dRetenir:disabled{color:#fff;background:rgba(92,200,255,.28);cursor:default}
+.dDil{margin:0;padding:10px 12px;border-radius:12px;font:500 14px/1.5 var(--sf);color:var(--label);background:rgba(255,204,0,.07);box-shadow:inset 3px 0 0 #ffcc00}
+.dListe{display:grid;gap:5px;margin:0;padding-left:18px}
+.dListe b{font-weight:600;color:var(--label)}
+.dBes{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;font:600 11px/1.7 var(--sf);color:var(--cyan);background:rgba(92,200,255,.1)}
+.dPas{margin:0;font:500 14px/1.5 var(--sf);color:var(--label)}
+.dQ{margin:14px 0 0;font:italic 500 14px/1.5 var(--sf);color:var(--cyan)}
+.dDate{margin:10px 0 0;font:12px var(--sf);color:var(--sec);opacity:.7}
+.dAttente{margin:0;font:14px/1.5 var(--sf);color:var(--sec);animation:battre 1.6s ease-in-out infinite}
+@keyframes battre{50%{opacity:.45}}
 @media(max-width:700px){#panneau.large{display:block;width:auto}#pLarge{display:none}}
 /* ---------- Les quatre coins : le mur d'un bord à l'autre, quatre îlots flottants ---------- */
 body{display:block}
@@ -506,6 +537,10 @@ footer #saisie::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ell
    <label><span data-t="theme"></span><select id="pTheme"></select></label>
    <div class="etats" role="group" data-ta="etatA"><span data-t="etat"></span><div id="pEtat"></div></div>
   </div>
+  <section class="pDev">
+   <div class="pDevH"><h3 data-t="devT"></h3><button id="pDevBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2.5l1.9 5.6 5.6 1.9-5.6 1.9L11 17.5l-1.9-5.6L3.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span id="pDevTxt"></span></button></div>
+   <div id="pDevOut" aria-live="polite"></div>
+  </section>
   <section class="journal" data-ta="journal">
    <h3 data-t="journal"></h3>
    <ol id="pJournal"></ol>
@@ -616,6 +651,31 @@ fr:{
  aLangue:'Langue',aProjet:'Nom du projet',aProjetEx:'Par exemple : Mon jeu',aGenre:'Genre de projet',aContinuer:'Continuer',aRetour:'Retour',aChoisir:'Choisis tes thèmes',
  aChoixAide:"Touche un thème pour le garder ou l'enlever. Chacun devient une zone de ton mur.",aNouveauP:'Un autre thème…',aAjouter:'Ajouter',
  aNb:n=>`${n} thème${n>1?'s':''} choisi${n>1?'s':''}`,aAucun:'Choisis au moins un thème.',vAjust:'Ajuster',vMoinsA:'Réduire',vPlusA:'Agrandir',vTauxA:'Taille réelle',largeA:'Agrandir le panneau',aCommencer:'Commencer',aEnregistrer:'Enregistrer',regSauve:'Réglages enregistrés.',
+ devT:'Développement',devBtn:'Développer avec Claude',devRefaire:'Refaire',devEnCours:'Claude creuse…',devAttente:"Claude lit l'idée, ses voisines et la fiche du projet…",
+ devPourquoi:'Pourquoi elle colle (ou pas)',devVariantes:'Variantes',devDilemme:'Le vrai choix',devInspi:'Inspirations',devRisques:'Risques',devOutils:'Comment la réaliser',devPas:'Premier pas',
+ devCout_S:'Petit',devCout_M:'Moyen',devCout_L:'Gros',devRetenir:'Retenir',devRetenue:'Retenue',devEcartee:'écartée',
+ devSans:"Claude n'est pas joignable depuis la page : demande-lui « développe cette idée » dans la conversation.",devErr:"Le développement n'a pas abouti. Réessaie.",devFini:'Idée développée.',
+ devLe:d=>`Développée le ${d}`,devRetenuOk:n=>`Variante « ${n} » retenue.`,devRetenuTxt:(n,c,p)=>`Retenu : ${n}. ${c}${p?'\nPremier pas : '+p:''}`,
+ pDev:(ctx,titre,texte,theme,voisins,faits)=>`Tu es le partenaire de création ${ctx}. Développe cette idée pour que son auteur puisse décider. Propose, ne décide pas.
+Idée : « ${titre} » (thème : ${theme})
+"""${texte}"""
+Idées reliées sur le mur :
+${voisins}
+Déjà faites ou écartées :
+${faits}
+
+Réponds seulement en JSON, en français :
+{"coeur":"...","pourquoi":"...","variantes":[{"nom":"...","comment":"...","cout":"S","change":"..."}],"dilemme":"...","inspirations":[{"oeuvre":"...","quoi":"..."}],"risques":["..."],"outils":[{"besoin":"...","outil":"...","pourquoi":"..."}],"premierPas":"...","question":"..."}
+- coeur : une phrase, ce qu'est vraiment l'idée et ce qu'elle apporte à l'utilisateur final (joueur, lecteur, client).
+- pourquoi : quel pilier de la fiche du projet elle sert, et toute tension avec les contraintes ou ce qu'il faut éviter. Vide s'il n'y a pas de fiche.
+- variantes : 2 ou 3 variantes de nature différente (plus légère, plus audacieuse, fusion avec une idée reliée). nom : 2 à 5 mots. comment : 2 phrases. cout : S, M ou L. change : ce que ça change pour l'utilisateur final. Préfère les vrais choix, qui ont un prix à payer, aux simples bonus.
+- dilemme : le vrai choix que l'auteur doit faire, en une ou deux phrases.
+- inspirations : 0 à 3 œuvres qui ont résolu un problème proche, et ce qu'on en retient (un principe ou une mécanique, jamais une copie).
+- risques : 1 à 3 risques, chacun avec le test le moins cher pour savoir.
+- outils : pour la variante la plus prometteuse, 1 à 4 outils adaptés à l'atelier du créateur (machine, abonnement Claude, logiciels et services qu'il a déjà, budget). besoin : 1 à 3 mots. pourquoi : en quoi l'outil lui convient et ce que Claude peut en faire. Jamais de prix. Liste vide si l'idée ne demande aucun outil particulier.
+- premierPas : la plus petite étape qui rendrait l'idée assez réelle pour la juger.
+- question : une seule question qui fait avancer, par exemple « On part sur la variante B ? ».
+N'invente pas ce que la fiche ne dit pas. Ne repropose pas ce qui a été écarté.`,
  ctx:(p,g)=>p?`du projet « ${p} » (${g})`:`d'un projet (${g})`,aucune:'(aucune)',
  pIdee:(ctx,texte,lignes,themes)=>`Tu ranges les idées ${ctx} sur un mur d'idées.
 Nouvelle idée : """${texte}"""
@@ -681,6 +741,31 @@ en:{
  aLangue:'Language',aProjet:'Project name',aProjetEx:'For example: My game',aGenre:'Kind of project',aContinuer:'Continue',aRetour:'Back',aChoisir:'Pick your themes',
  aChoixAide:'Tap a theme to keep it or drop it. Each one becomes a zone on your board.',aNouveauP:'Another theme…',aAjouter:'Add',
  aNb:n=>`${n} theme${n===1?'':'s'} picked`,aAucun:'Pick at least one theme.',vAjust:'Fit',vMoinsA:'Zoom out',vPlusA:'Zoom in',vTauxA:'Actual size',largeA:'Widen the panel',aCommencer:'Start',aEnregistrer:'Save',regSauve:'Settings saved.',
+ devT:'Development',devBtn:'Develop with Claude',devRefaire:'Redo',devEnCours:'Claude is digging…',devAttente:'Claude is reading the idea, its neighbours and the project brief…',
+ devPourquoi:'Why it fits (or not)',devVariantes:'Variants',devDilemme:'The real choice',devInspi:'Inspirations',devRisques:'Risks',devOutils:'How to make it',devPas:'First step',
+ devCout_S:'Small',devCout_M:'Medium',devCout_L:'Big',devRetenir:'Keep this one',devRetenue:'Kept',devEcartee:'rejected',
+ devSans:"Claude can't be reached from the page: ask it to “develop this idea” in the conversation.",devErr:"The development didn't come through. Try again.",devFini:'Idea developed.',
+ devLe:d=>`Developed on ${d}`,devRetenuOk:n=>`Variant “${n}” kept.`,devRetenuTxt:(n,c,p)=>`Kept: ${n}. ${c}${p?'\nFirst step: '+p:''}`,
+ pDev:(ctx,titre,texte,theme,voisins,faits)=>`You are the creative partner ${ctx}. Develop this idea so its author can decide. Propose, don't decide.
+Idea: “${titre}” (theme: ${theme})
+"""${texte}"""
+Linked ideas on the board:
+${voisins}
+Already done or rejected:
+${faits}
+
+Answer only in JSON, in English:
+{"coeur":"...","pourquoi":"...","variantes":[{"nom":"...","comment":"...","cout":"S","change":"..."}],"dilemme":"...","inspirations":[{"oeuvre":"...","quoi":"..."}],"risques":["..."],"outils":[{"besoin":"...","outil":"...","pourquoi":"..."}],"premierPas":"...","question":"..."}
+- coeur: one sentence, what the idea really is and what it gives the end user (player, reader, customer).
+- pourquoi: which pillar of the project brief it serves, and any tension with the constraints or things to avoid. Empty if there is no brief.
+- variantes: 2 or 3 variants that differ in kind (lighter, bolder, merged with a linked idea). nom: 2 to 5 words. comment: 2 sentences. cout: S, M or L. change: what it changes for the end user. Prefer real choices that cost something over plain bonuses.
+- dilemme: the real choice the author has to make, in one or two sentences.
+- inspirations: 0 to 3 works that solved a similar problem, and what to take from each (a principle or a mechanic, never a copy).
+- risques: 1 to 3 risks, each with the cheapest test that would tell.
+- outils: for the most promising variant, 1 to 4 tools that fit the creator's setup (machine, Claude plan, software and services they already have, budget). besoin: 1 to 3 words. pourquoi: why it suits them and what Claude can do with it. Never prices. Empty list if the idea needs no particular tool.
+- premierPas: the smallest step that would make the idea real enough to judge.
+- question: a single question that moves it forward, e.g. “Shall we go with variant B?”.
+Don't invent what the brief doesn't say. Don't propose again what was rejected.`,
  ctx:(p,g)=>p?`for the project “${p}” (${g})`:`for a project (${g})`,aucune:'(none)',
  pIdee:(ctx,texte,lignes,themes)=>`You file the ideas ${ctx} on an idea board.
 New idea: """${texte}"""
@@ -1172,7 +1257,7 @@ function remplirPanneau(doux){
   if(!(doux&&act===$('#pTexte')))$('#pTexte').value=d.texte||'';
   grandirTexte();
   const pp=$('#pPastille');pp.textContent=d.theme||SANS;pp.style.setProperty('--c',couleur(d.theme));
-  remplirJournal(d);
+  remplirJournal(d);remplirDev(d);
   if(d.theme&&!THEMES.includes(d.theme)&&![...pSel.options].some(o=>o.value===d.theme)){const o=document.createElement('option');o.textContent=d.theme;pSel.appendChild(o)}
   pSel.value=d.theme||'';
   for(const b of pEtat.children)b.setAttribute('aria-pressed',String(b.dataset.e===etatDe(d)));
@@ -1351,6 +1436,91 @@ $('#liens').onclick=async()=>{
   if(n){apresFils();relancer(.7)}
   b.disabled=false;etat(n?t('tires',n,source):t('aucunManquant',source));
 };
+
+/* ---------- développer une idée avec Claude ---------- */
+// L'atelier (machine, abonnement, logiciels) n'accompagne que cette demande : c'est elle qui conseille des outils.
+function atelierBloc(){
+  const a=FICHE&&FICHE.atelier;if(!a||typeof a!=='object')return '';
+  const fr=LANG==='fr',m=a.machine||{},l=[],j=v=>Array.isArray(v)?v.map(String).filter(Boolean).join(', '):'';
+  const ma=[m.classe,m.gpu,m.vram_go?m.vram_go+(fr?' Go de VRAM':' GB VRAM'):'',m.ram_go?m.ram_go+(fr?' Go de RAM':' GB RAM'):''].filter(Boolean).join(', ');
+  if(ma)l.push((fr?'- Machine : ':'- Machine: ')+ma);
+  if(a.plan_claude)l.push((fr?'- Abonnement Claude : ':'- Claude plan: ')+a.plan_claude);
+  if(a.budget)l.push((fr?'- Budget pour les outils : ':'- Tool budget: ')+a.budget);
+  if(j(a.logiciels))l.push((fr?'- Logiciels installés : ':'- Installed software: ')+j(a.logiciels));
+  if(j(a.services))l.push((fr?'- Services déjà payés : ':'- Services already paid for: ')+j(a.services));
+  if(j(a.connecteurs))l.push((fr?'- Connecteurs de Claude : ':'- Claude connectors: ')+j(a.connecteurs));
+  return l.length?(fr?'Atelier du créateur :\n':'Creator setup:\n')+l.join('\n')+'\n\n':'';
+}
+let devEnCours=null;
+function nettoyerDev(r){
+  if(!r||typeof r!=='object')return null;
+  const s=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',arr=(v,n)=>Array.isArray(v)?v.filter(x=>x!=null).slice(0,n):[];
+  const dev={t:Date.now(),coeur:s(r.coeur,400),pourquoi:s(r.pourquoi,500),
+    variantes:arr(r.variantes,3).map(v=>({nom:s(v.nom,60),comment:s(v.comment,400),cout:['S','M','L'].includes(v.cout)?v.cout:'',change:s(v.change,300)})).filter(v=>v.nom),
+    dilemme:s(r.dilemme,500),
+    inspirations:arr(r.inspirations,3).map(v=>({oeuvre:s(v.oeuvre,60),quoi:s(v.quoi,240)})).filter(v=>v.oeuvre),
+    risques:arr(r.risques,3).map(v=>s(v,240)).filter(Boolean),
+    outils:arr(r.outils,4).map(v=>({besoin:s(v.besoin,40),outil:s(v.outil,60),pourquoi:s(v.pourquoi,260)})).filter(v=>v.outil),
+    premierPas:s(r.premierPas,300),question:s(r.question,200)};
+  return dev.coeur||dev.variantes.length?dev:null;
+}
+async function developper(){
+  const id=sel,d=S.idees.get(id);if(!d||devEnCours)return;
+  if(!echantillon){etat(t('devSans'));return}
+  devEnCours=id;remplirDev(d);
+  const voisins=[];
+  for(const f of S.fils.values()){if(f.a!==id&&f.b!==id)continue;const o=S.idees.get(f.a===id?f.b:f.a);if(o)voisins.push(`- ${o.titre||''}${f.raison?' ('+f.raison+')':''} : ${(o.texte||'').replace(/\s+/g,' ').slice(0,300)}`)}
+  const faits=[...S.idees].filter(([k,v])=>k!==id&&(v.etat==='fait'||v.ecartee)).slice(-60).map(([,v])=>`- ${v.titre||''} [${v.ecartee?t('devEcartee'):ETATS.fait}]`);
+  const prompt=briefBloc()+atelierBloc()+t('pDev',contexte(),d.titre||'',(d.texte||'').slice(0,2500),d.theme||SANS,voisins.slice(0,12).join('\n')||t('aucune'),faits.join('\n')||t('aucune'));
+  let r=null;
+  try{r=await echantillon.json(prompt,{modelTier:'default'})}catch(e){if(e&&e.code==='not_granted')echantillon=null}
+  devEnCours=null;
+  const dd=S.idees.get(id);if(!dd)return;
+  const dev=nettoyerDev(r);
+  if(!dev){etat(t('devErr'));if(sel===id)remplirDev(dd);return}
+  memo();const m={...dd,dev};ecrire('idees',id,m);majCarte(id);
+  if(sel===id)remplirDev(m);etat(t('devFini'));
+}
+function remplirDev(d){
+  const box=$('#pDevOut'),b=$('#pDevBtn'),dev=d&&d.dev,occupe=devEnCours===sel;
+  b.disabled=occupe;b.classList.toggle('charge',occupe);
+  $('#pDevTxt').textContent=occupe?t('devEnCours'):dev?t('devRefaire'):t('devBtn');
+  box.textContent='';
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  if(occupe){box.append(el('p','dAttente',t('devAttente')));return}
+  if(!dev||typeof dev!=='object')return;
+  const titre=x=>box.append(el('h4',null,x));
+  if(dev.coeur)box.append(el('p','dCoeur',dev.coeur));
+  if(dev.pourquoi){titre(t('devPourquoi'));box.append(el('p','dTxt',dev.pourquoi))}
+  if(Array.isArray(dev.variantes)&&dev.variantes.length){
+    titre(t('devVariantes'));const g=el('div','dVars');
+    dev.variantes.forEach((v,i)=>{
+      const pris=dev.retenu===i,c=el('div','dV'+(pris?' retenue':'')),h=el('div','dVh');
+      h.append(el('b',null,v.nom||''));if(v.cout)h.append(el('span','dCout',t('devCout_'+v.cout)));c.append(h);
+      if(v.comment)c.append(el('p',null,v.comment));if(v.change)c.append(el('p','dChange',v.change));
+      const bt=el('button','dRetenir',pris?t('devRetenue'):t('devRetenir'));bt.type='button';bt.disabled=pris;bt.onclick=()=>retenirVariante(i);
+      c.append(bt);g.append(c);
+    });
+    box.append(g);
+  }
+  if(dev.dilemme){titre(t('devDilemme'));box.append(el('p','dDil',dev.dilemme))}
+  const liste=(tt,items,fn)=>{if(!Array.isArray(items)||!items.length)return;titre(tt);const ul=el('ul','dListe');for(const x of items){const li=el('li');fn(li,x);ul.append(li)}box.append(ul)};
+  liste(t('devOutils'),dev.outils,(li,x)=>{if(x.besoin)li.append(el('span','dBes',x.besoin));li.append(el('b',null,x.outil||''));if(x.pourquoi)li.append(document.createTextNode(' — '+x.pourquoi))});
+  liste(t('devInspi'),dev.inspirations,(li,x)=>{li.append(el('b',null,x.oeuvre||''));if(x.quoi)li.append(document.createTextNode(' — '+x.quoi))});
+  liste(t('devRisques'),dev.risques,(li,x)=>{li.textContent=String(x)});
+  if(dev.premierPas){titre(t('devPas'));box.append(el('p','dPas',dev.premierPas))}
+  if(dev.question)box.append(el('p','dQ',dev.question));
+  if(dev.t)box.append(el('p','dDate',t('devLe',dateJ(dev.t))));
+}
+// Retenir une variante l'écrit au bas du texte de l'idée, comme le dit la méthode : la carte garde la décision.
+function retenirVariante(i){
+  const d=S.idees.get(sel);if(!d||!d.dev)return;const v=(d.dev.variantes||[])[i];if(!v)return;
+  memo();
+  const m={...d,texte:((d.texte||'').trim()+'\n\n'+t('devRetenuTxt',v.nom,v.comment,d.dev.premierPas)).trim(),dev:{...d.dev,retenu:i}};
+  if(m.etat==='decider')delete m.etat;
+  ecrire('idees',sel,m);majCarte(sel);remplirPanneau();etat(t('devRetenuOk',v.nom));
+}
+$('#pDevBtn').onclick=developper;
 
 $('#copier').onclick=()=>{
   const ids=[...S.idees].sort((a,b)=>(a[1].cree||0)-(b[1].cree||0));

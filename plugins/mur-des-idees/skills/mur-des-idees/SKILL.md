@@ -40,6 +40,7 @@ Collection `idees`, one document per idea:
 - `cree` (ms timestamp), `source` (optional: where the idea came from)
 - `journal`: the work log, oldest first: `[{t: ms timestamp, note: "one sentence on what was done", imgs: [{id, url}], aa: true}]`. `imgs` and `aa` are optional; `aa: true` only with exactly two images shown as before / after.
 - Optional, read by Claude (the page keeps them but doesn't show them): `impact`, `effort`, `envie` (1–3, see references/prioritise.md); `ecartee: true` for an idea rejected for good (see references/decisions.md).
+- `dev`: the last development made from the page's « Développer avec Claude » button: `{t, coeur, pourquoi, variantes: [{nom, comment, cout: "S"|"M"|"L", change}], dilemme, inspirations: [{oeuvre, quoi}], risques: [...], outils: [{besoin, outil, pourquoi}], premierPas, question, retenu?}`. `retenu` is the index of the variant the user kept; the page then appends it to `texte`. Read it before developing the same idea in the conversation, and build on it rather than starting over. You may write one yourself in the same shape when you develop an idea and the user wants it kept on the card.
 - `x`, `y`, `ordre` are layout fields the page manages: leave them alone.
 - `suivi` is an old plain-text log; when you touch a card that still has one, move its lines into `journal` and delete `suivi` (`{"__delete__": true}`).
 
