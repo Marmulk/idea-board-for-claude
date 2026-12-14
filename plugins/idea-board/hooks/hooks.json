@@ -1,0 +1,16 @@
+{
+  "description": "Reminds Claude to check the idea board when a message starts or advances work on the project.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Idea board reminder from the idea-board plugin: if this project has an idea board and this message starts or advances work on the project, follow the idea-board skill once per task: offer related ideas in one or two lines, track the work on the matching cards, pin ideas the user sets aside. Skip silently otherwise.'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -674,7 +674,7 @@ fr:{
  devSansDossier:"Le dossier du projet n'est pas encore connu : demande à Claude, dans une discussion ouverte dans ce dossier, de l'enregistrer sur le mur.",
  devLancerErr:e=>`Le lancement a échoué (${e}). Autorise le mur à lancer des programmes dans ses permissions.`,
  devCliAbsent:"Claude Code est introuvable sur ce PC. Installe-le (claude.ai/code) puis réessaie.",
- pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`On reprend une idée de mon mur des idées${projet?' (projet « '+projet+' »)':''}, avec la skill mur-des-idees.
+ pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`On reprend une idée de mon mur des idées${projet?' (projet « '+projet+' »)':''}, avec la skill idea-board.
 Idée : « ${titre} » (id ${id}, thème ${theme})
 ${texte}
 
@@ -784,7 +784,7 @@ en:{
  devSansDossier:'The project folder is not known yet: ask Claude, in a conversation opened in that folder, to save it on the board.',
  devLancerErr:e=>`Launch failed (${e}). Allow the board to run programs in its permissions.`,
  devCliAbsent:'Claude Code was not found on this computer. Install it (claude.ai/code) and try again.',
- pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`Let's pick up an idea from my idea board${projet?' (project “'+projet+'”)':''}, with the mur-des-idees skill.
+ pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`Let's pick up an idea from my idea board${projet?' (project “'+projet+'”)':''}, with the idea-board skill.
 Idea: “${titre}” (id ${id}, theme ${theme})
 ${texte}
 
@@ -1631,7 +1631,7 @@ async function chatTerminal(id){
   // PowerShell 5.1 abîme les guillemets droits passés à un programme : on les remplace.
   const msg=messageChat(id).replace(/"/g,'”');if(!msg)return;
   try{
-    const tmp=(await DESK.os.tmpdir()).replace(/[\\/]+$/,''),f=tmp+'\\mur-des-idees-message.txt',ps=tmp+'\\mur-des-idees-lancer.ps1';
+    const tmp=(await DESK.os.tmpdir()).replace(/[\\/]+$/,''),f=tmp+'\\idea-board-message.txt',ps=tmp+'\\idea-board-launch.ps1';
     await DESK.fs.writeFile(f,msg,'utf8');
     await DESK.fs.writeFile(ps,[
       '$c=(Get-Command claude -ErrorAction SilentlyContinue).Source',

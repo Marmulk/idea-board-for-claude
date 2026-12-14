@@ -1,0 +1,13 @@
+{
+  "name": "idea-board",
+  "version": "2.0.0",
+  "description": "Idea board / Mur des idées: a private claude.ai artifact where your ideas sit in themed zones, tied by threads, each with a work log and screenshots that Claude keeps while it works. French and English.",
+  "author": { "name": "Marmulk" },
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/Marmulk/idea-board-for-claude",
+  "repository": "https://github.com/Marmulk/idea-board-for-claude",
+  "documentationUrl": "https://github.com/Marmulk/idea-board-for-claude#readme",
+  "supportUrl": "https://github.com/Marmulk/idea-board-for-claude/issues",
+  "keywords": ["ideas", "idea board", "mur des idées", "mind map", "kanban", "claude-code", "brainstorming", "game dev", "artifact", "work log"]
+}

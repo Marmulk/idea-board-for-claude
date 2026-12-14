@@ -15,8 +15,8 @@
 In Claude Code:
 
 ```
-/plugin marketplace add Marmulk/mur-des-idees
-/plugin install mur-des-idees@mur-des-idees
+/plugin marketplace add Marmulk/idea-board-for-claude
+/plugin install idea-board@idea-board
 ```
 
 Then say: **"Make me an idea board for my project"**. Claude creates your board and gives you the link. That's it.
@@ -71,7 +71,7 @@ While Claude works on your project, it moves the cards along and writes what it 
 - **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript, with no external scripts, fonts or trackers. Installed as a desktop app, it can launch programs only if you allow it, and only for its two launch buttons.
 - **Your data**: the board is private. Only you can see it unless you share it from claude.ai, and anyone you share it with can read it but not change it. Your ideas live in your page's database, on your account.
 
-You can also install from a terminal: `claude plugin marketplace add Marmulk/mur-des-idees`, then `claude plugin install mur-des-idees@mur-des-idees`.
+You can also install from a terminal: `claude plugin marketplace add Marmulk/idea-board-for-claude`, then `claude plugin install idea-board@idea-board`.
 
 </details>
 

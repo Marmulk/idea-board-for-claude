@@ -1,5 +1,5 @@
 ---
-name: mur-des-idees
+name: idea-board
 description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks which tools or software to use to make an idea real, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
 ---
 
@@ -19,7 +19,7 @@ Once you know the slug, record it in those durable notes so the next session fin
 
 1. Read the `guide` topic `pages` once if you have not this session.
 2. Publish with `publish_files`: `index.html` and `thumb.png` from `${CLAUDE_SKILL_DIR}/board/`. Title: "Mur des idées" for a French speaker, "Idea board" otherwise. Icon: `lightbulb`.
-   The plugin folder is usually outside the working folder, and the client only attaches files the session may read. So first copy the two files into a new temporary folder inside the working folder (e.g. `.mur-des-idees-tmp`), publish from there, then delete that folder.
+   The plugin folder is usually outside the working folder, and the client only attaches files the session may read. So first copy the two files into a new temporary folder inside the working folder (e.g. `.idea-board-tmp`), publish from there, then delete that folder.
 3. Before declaring anything, tell the user what the page asks for, since its code comes from this plugin and not from them, and declare only after they agree:
    - `db`: keeps their ideas, threads and settings in the artifact's database (only they can write; anyone they share it with can read);
    - `sample`: lets the page ask Claude for a title, a theme and links when they pin an idea;
