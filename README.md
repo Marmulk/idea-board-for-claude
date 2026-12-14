@@ -1,105 +1,90 @@
 <p align="center"><img src="docs/banner.png" alt="Idea board · Mur des idées" width="100%"></p>
 
-<p align="center"><b>An idea board for Claude Code.</b><br>
-Type or dictate an idea: Claude files it, links it to the others, develops it with you,<br>and keeps track of it while it works on your project.</p>
+<h3 align="center">An idea board that Claude keeps for you.</h3>
 
-<p align="center"><a href="#install">Install</a> · <a href="#use">Use</a> · <a href="#what-the-plugin-runs">What it runs</a> · <i>Le mur existe aussi en français.</i></p>
+<p align="center">
+<b>1.</b> You type or dictate an idea.&nbsp;&nbsp;
+<b>2.</b> Claude files it and links it to the others.&nbsp;&nbsp;
+<b>3.</b> It develops it with you, and tracks it while it works on your project.
+</p>
 
----
-
-## Your ideas, on one board
-
-Each theme gets its own coloured zone, and threads link the ideas that go together. Every card shows its status: **idea**, **to decide**, **later**, **in progress** or **done**. Zoom out and each zone turns into a summary. Filter by status or theme, dictate with your voice, undo any change.
-
-![The board, with threads between ideas](docs/board_en.png)
-
-## Develop an idea with Claude
-
-<img src="docs/develop_en.png" alt="A development made with Claude" width="340" align="right">
-
-One button in the idea panel. Claude reads the idea, the ideas linked to it, your project brief and your setup, then lays out:
-
-- **the heart** of the idea, and why it fits your project (or not);
-- **two or three variants**, each with its size and what it changes for the player;
-- **the real choice** to make;
-- **how to make it**, with the tools that suit your machine and your subscriptions;
-- **inspirations, risks and a first step**.
-
-**« Keep this one »** writes the chosen variant into the idea.
-
-Then hand it off. Install the board as a desktop app from the Claude app (« Install as app »), and two buttons appear:
-- **Conversation in the app** opens a new conversation in your project's folder, with the development ready to send.
-- **Start right away** starts Claude Code there, already at work.
-
-Or ask Claude in any conversation: *« launch these three ideas in separate conversations »*. It starts one briefed conversation per idea.
-
-<br clear="right">
-
-## A work log on every idea
-
-As Claude works on your project, it moves the matching cards to **in progress**, then **done**. It also writes dated steps in their log, with screenshots and before / after pairs. The latest screenshot becomes the card's picture. Click one to zoom in and look at the details.
-
-<p align="center"><img src="docs/log_en.png" alt="A work log with a before / after pair" width="520"></p>
-
-## Claude knows your project
-
-- **A project brief** keeps your vision, your pillars, your constraints, your taste and your hard « no »s. Claude reads it before any work on ideas.
-- **A method**: guides that Claude follows to capture a dictated ramble as clean cards, prioritise (impact, effort, appetite), record decisions so settled questions stay settled, review where the project stands, and brainstorm.
-- **A toolkit** of about 250 tools for games, writing, apps, video, music and art. Each tool lists its cost model, the machine it needs, and how Claude can drive it. With your OK, Claude takes stock of your computer, your software, your connectors and your Claude plan, then recommends what fits. It looks prices up live, never from memory. Once a month it checks what has changed.
-
-## Also a list
-
-![The list view](docs/list_en.png)
-
----
+<p align="center"><img src="docs/demo.gif" alt="Typing an idea: Claude files it under Combat and draws its threads" width="100%"></p>
 
 ## Install
 
-In a Claude Code session:
+In Claude Code:
 
 ```
 /plugin marketplace add Marmulk/mur-des-idees
 /plugin install mur-des-idees@mur-des-idees
 ```
 
-Or from a terminal:
+Then say: **"Make me an idea board for my project"**. Claude creates your board and gives you the link. That's it.
 
-```
-claude plugin marketplace add Marmulk/mur-des-idees
-claude plugin install mur-des-idees@mur-des-idees
-```
+<sub>Works in English and French · *le mur existe aussi en français*. Needs Claude Code signed in to claude.ai, for example the Code tab of the Claude app.</sub>
 
-You need Claude Code with the claude.ai artifacts tools, for example the Code tab of the Claude app, signed in to your claude.ai account.
+---
 
-## Use
+## Your ideas, on one board
 
-1. Ask Claude: *"Make me an idea board for my project"* (« Fais-moi un mur d'idées pour mon projet »).
-2. Claude creates your page and explains what it uses. It turns each part on only with your consent.
-3. Open the link. A welcome screen asks for the language (English or French), the project's name and its kind: a game, a book or a script, an app or a product, or a bit of everything.
+One coloured zone per theme, and threads between the ideas that go together. Each card shows where it stands: **idea**, **to decide**, **later**, **in progress**, **done**.
 
-Then talk to Claude as usual. When you work on the project, it mentions the related ideas in a line or two and logs its work on their cards. Say *"note that for later"* and the idea goes on the board. You can also ask:
+![The board, with threads between ideas](docs/board_en.png)
 
-- *"Write the brief for my project"*
-- *"Develop this idea"*
-- *"What should I do next?"*
-- *"Where does the project stand?"*
-- *"Give me ideas for the combat"*
+## Develop an idea with Claude
 
-## What the plugin runs
+<img src="docs/develop_en.png" alt="A development made with Claude" width="320" align="right">
+
+One click, and Claude lays out:
+
+- the **heart** of the idea;
+- **2 or 3 variants**, with their size;
+- the **real choice** to make;
+- the **tools** that fit your computer;
+- **risks** and a **first step**.
+
+Pick a variant with **« Keep this one »**: it goes into your idea.
+
+Then ask *"launch it in a new conversation"* and Claude starts working on it, already briefed.
+
+<br clear="right">
+
+## Every idea keeps its story
+
+While Claude works on your project, it moves the cards along and writes what it did on each one, with screenshots and before / after pairs.
+
+<p align="center"><img src="docs/log_en.png" alt="A work log with a before / after pair" width="480"></p>
+
+---
+
+<details>
+<summary><b>Everything else it can do</b></summary>
+
+<br>
+
+- **A list view**, grouped and sorted, with filters by status and theme.
+
+  ![The list view](docs/list_en.png)
+- **A project brief**: your vision, pillars, constraints, taste and hard « no »s. Claude reads it before working on ideas.
+- **A method** Claude follows to turn a dictated ramble into clean cards, rank ideas (impact, effort, appetite), record decisions, say where the project stands, and brainstorm.
+- **A toolkit** of about 250 tools for games, writing, apps, video, music and art. With your OK, Claude looks at your computer, software and subscriptions, and recommends what fits. It checks prices live, and checks for news once a month.
+- **Launch in one click**: install the board as a desktop app from the Claude app (« Install as app »). Two buttons then open a new conversation in your project folder, or start Claude Code there right away.
+- **Things to ask Claude**: *"Write the brief for my project"*, *"What should I do next?"*, *"Where does the project stand?"*, *"Give me ideas for the combat"*, *"Note that for later"*.
+
+</details>
+
+<details>
+<summary><b>What the plugin runs, and your data</b></summary>
+
+<br>
 
 - **A reminder** (hook): on each message, one `echo` of a short text that reminds Claude to check the board. It reads nothing, writes nothing and reaches no network host. It works on macOS, Linux and Windows.
-- **The skill** uses only Claude's own claude.ai artifact tools, on your account, to:
-  - publish your board page;
-  - read and write its database;
-  - upload the log screenshots.
+- **The skill** uses only Claude's own claude.ai artifact tools, on your account, to publish your board, read and write its database, and upload log screenshots. It downloads nothing and installs no package.
+- **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript, with no external scripts, fonts or trackers. Installed as a desktop app, it can launch programs only if you allow it, and only for its two launch buttons.
+- **Your data**: the board is private. Only you can see it unless you share it from claude.ai, and anyone you share it with can read it but not change it. Your ideas live in your page's database, on your account.
 
-  It downloads nothing and installs no package.
-- **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript, with no external scripts, fonts or trackers. Installed as a desktop app, it can launch programs on your computer, but only if you allow it, and only for the two buttons above.
+You can also install from a terminal: `claude plugin marketplace add Marmulk/mur-des-idees`, then `claude plugin install mur-des-idees@mur-des-idees`.
 
-## Your data
+</details>
 
-The board is private: only you can see it, unless you share it yourself from claude.ai. Your ideas live in your page's database, on your account. Anyone you share it with can read it but cannot change it.
-
-## Licence
-
-[MIT](LICENSE)
+<p align="center"><sub>MIT licence · <a href="LICENSE">LICENSE</a></sub></p>
