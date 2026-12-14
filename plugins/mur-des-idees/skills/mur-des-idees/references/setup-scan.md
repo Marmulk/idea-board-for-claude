@@ -59,7 +59,7 @@ On Windows, `Test-Path env:NAME`; elsewhere, `[ -n "$NAME" ]`. Never print, log 
 ### 5. Claude plan, budget, time
 Ask once, in a single message:
 - **Claude plan**: Pro, Max, Ultra, Team or Enterprise. It sets how much Claude can do itself: parallel agents, long sessions and heavy research on Max/Ultra; lighter steps and tools that work on their own on Pro.
-- **Budget for tools**: free only, a few subscriptions (about 10–30 per month), or more.
+- **Budget for tools**: free only, one or two small subscriptions, or more.
 - **Time** they can give the project each week, if it matters for the advice.
 
 Don't read account or billing pages to find the plan unless the user asks you to.

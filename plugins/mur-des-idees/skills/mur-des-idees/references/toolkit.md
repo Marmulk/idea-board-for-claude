@@ -10,7 +10,12 @@ Ideas stall when the owner doesn't know *how* to make them. When you develop an 
    - `type: "ecriture"`: toolkit/writing.md
    - `type: "produit"`: toolkit/product.md
    - `type: "libre"`, and video, music, illustration, 3D renders or organisation for any project: toolkit/other.md
-3. **Check before you recommend.** The catalogues were researched in December 2026 and tools change fast: prices, plans, shutdowns, new MCP servers. Before you name a paid tool or a price, look at its live pricing page if you can browse. Always check entries marked « (unverified) » or older than six months. If you can't check, give the price as « about … as of Dec 2026 ».
+3. **Read the watch log** (`reglages/veille`, see « Keeping up to date » below). What it records overrides the catalogues. If its last check is over a month old, run the watch first.
+4. **Prices are never stored: look them up live.** The catalogues give only the cost model (free, free tier + paid plans, subscription, one-time purchase, pay per use). When the user considers a paid tool, or asks what something costs:
+   - open the vendor's pricing page at that moment (web search or fetch) and give the current price, the plan that fits their need, and what the free tier allows;
+   - give the date and the link, for example « 20 $/mois au 14 déc., d'après la page tarifs de Meshy ».
+
+   If you cannot browse, say so and give only the cost model. Never quote a price from memory.
 
 ## How to choose
 
@@ -38,10 +43,57 @@ Apply the « Choice rules » at the end of each catalogue, then these general ru
 Keep it short and concrete. For each need, give:
 - one recommended tool, with why it fits *them* (machine, budget, plan, what is already installed);
 - what Claude will do with it, and what the user will have to do themselves;
-- the cost (« gratuit », or the monthly price as checked);
+- the cost: « gratuit », or the current price you just looked up, with its date;
 - a free alternative if the pick is paid, or a stronger one if their setup allows it.
 
 End with the first step, for example: « Je branche le MCP de Blender et je fais un premier modèle ? »
+
+## Keeping up to date: the monthly watch
+
+Tools change every month: new tools and connectors, shutdowns, licence changes, features moving to paid plans. The catalogues are a starting point; the watch keeps the advice current for each user.
+
+### The watch log
+Document `reglages/veille` in the board's database:
+
+```json
+{
+  "verifie": 1765700000000,
+  "nouveautes": [
+    {"t": 1765700000000, "besoin": "3D", "type": "nouveau" , "outil": "…", "quoi": "One sentence: what is new and why it matters for this project.", "source": "https://…"}
+  ]
+}
+```
+
+`type` is one of:
+- `nouveau`: a new tool worth knowing;
+- `connecteur`: a new MCP server or Claude connector;
+- `ferme`: shut down or no longer accepting users;
+- `change`: licence, free tier or features moved to paid;
+- `remplace`: a better pick than the catalogue's for a need.
+
+Keep the 60 most recent entries.
+
+### When
+- Whenever you are about to use the toolkit and `verifie` is more than **30 days** old, or the log doesn't exist yet.
+- When the user asks for it (« quoi de neuf côté outils ? »).
+- The user can also ask you to schedule it every month, as a scheduled or recurring task if their Claude app offers one.
+
+### How
+1. List the needs that matter to *this* project: its kind, the cards on the board and the tools in its `atelier`.
+2. For each need, run a few searches limited to the last month or two:
+   - new tools;
+   - new MCP servers or connectors in the Claude directory (use a connector-search tool if available);
+   - shutdowns and licence or free-tier changes for the tools the user has, or that the catalogue recommends.
+
+   Prefer official announcements, changelogs and the connector directory over roundups.
+3. Keep only what changes a recommendation or matters to the user. Write those entries to `nouveautes` and set `verifie` to now.
+4. Tell the user in two to four lines, and say what you will now do differently. For example: « Nouveau : un MCP officiel pour Godot, je peux piloter l'éditeur directement. À éviter : X ferme en mars. »
+5. Apply it immediately: from now on, the log wins over the catalogue for those tools.
+
+Never install, subscribe or switch tools on the user's behalf because of the watch. Propose, then follow their call.
+
+### For the plugin's maintainer
+The catalogues in this plugin are refreshed by its maintainer. If the watch finds something that would matter to every user (a shutdown, a major new connector), mention that the user can report it on the plugin's GitHub page.
 
 ## Lessons from practice
 

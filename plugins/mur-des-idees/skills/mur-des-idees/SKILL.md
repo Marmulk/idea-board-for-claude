@@ -49,6 +49,8 @@ Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"pr
 
 Document `reglages/fiche`, the project brief: `{vision, pour, piliers: [...], contraintes: [...], gouts: [...], refus: [...], inspirations: [...], atelier?: {...}, maj}`. See references/project-brief.md; `atelier` (the user's machine, software, connectors, services, Claude plan, budget) is described in references/setup-scan.md.
 
+Document `reglages/veille`, the monthly tool watch: `{verifie, nouveautes: [{t, besoin, type, outil, quoi, source}]}`. See references/toolkit.md.
+
 New idea ids: `i` + a short random string. Every write to an existing document needs `ifVersion` (from your last read); send one `db_write` at a time, at most 50 ops.
 
 ## 4. While you work on the user's project
@@ -76,7 +78,7 @@ The board is more than storage: you are the user's partner for their ideas. Befo
 | asks where the project stands, or comes back after a break | references/review.md |
 | wants new ideas or a brainstorm | references/brainstorm.md |
 | states a lasting preference or a firm « no » | references/project-brief.md |
-| asks which tools, software or services to use, or how to make an idea real | references/toolkit.md (with its catalogues in references/toolkit/) |
+| asks which tools, software or services to use, how to make an idea real, what a tool costs, or what's new in tools | references/toolkit.md (with its catalogues in references/toolkit/) |
 | changed computer or subscriptions, or the brief has no `atelier` when you need it | references/setup-scan.md |
 
 Principles that hold everywhere:
