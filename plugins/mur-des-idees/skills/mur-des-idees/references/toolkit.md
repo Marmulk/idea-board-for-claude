@@ -48,6 +48,25 @@ Keep it short and concrete. For each need, give:
 
 End with the first step, for example: « Je branche le MCP de Blender et je fais un premier modèle ? »
 
+## Image generation: ChatGPT and Gemini
+
+Most people who generate images already use ChatGPT or Gemini. Count them as tools in every kind of project, not only games:
+- **game**: concept sheets, characters, items, key art, UI mock-ups;
+- **app**: screen ideas, icons, illustrations, store visuals;
+- **book**: covers, character portraits, maps, comic panels;
+- **video**: thumbnails, storyboards.
+
+Design tools such as Figma are for *building* the final thing; image models are for *imagining* it. Recommend both where they fit.
+
+- **Ask which one they use**, or read `atelier.services`, and start from it. If they use both, use both: ask the two for the same sheet and compare. Two different models catch each other's blind spots.
+- **How Claude can drive them**, best first:
+  1. A connector or MCP the user already has (some setups route ChatGPT or Gemini through a local MCP).
+  2. The APIs: OpenAI Images API, Gemini API. This needs a key in an environment variable, and the API is billed separately from the chat subscriptions.
+  3. A CLI tied to their subscription (for example the Codex CLI for ChatGPT plans).
+  4. Their browser, signed in to chatgpt.com or gemini.google.com, through Claude in Chrome. This uses the subscription they already pay for, and Claude writes the prompts and saves the results.
+- **Write rich prompts.** Give the subject, style, palette, camera or view, background (plain for assets) and the format. For assets meant for 3D, ask for front, side and back views on one sheet with the same proportions.
+- **Licences.** Say that AI images may not be protected by copyright, and that stores and publishers may ask for AI disclosure. Keep a list of AI-made assets for projects that will be sold.
+
 ## Keeping up to date: the monthly watch
 
 Tools change every month: new tools and connectors, shutdowns, licence changes, features moving to paid plans. The catalogues are a starting point; the watch keeps the advice current for each user.
