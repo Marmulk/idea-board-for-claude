@@ -55,6 +55,7 @@ While Claude works on your project, it moves the cards along and writes what it 
 - **A list view**, grouped and sorted, with filters by status and theme.
 
   ![The list view](docs/list_en.png)
+- **Inspirations**: a third view, a picture board of what inspires the project (games, characters, history, places, art, music), each with what you take from it and threads to the ideas it inspired. Each idea shows « Inspired by ».
 - **A project brief**: your vision, pillars, constraints, taste and hard « no »s. Claude reads it before working on ideas.
 - **A method** Claude follows to turn a dictated ramble into clean cards, rank ideas (impact, effort, appetite), record decisions, say where the project stands, and brainstorm.
 - **A toolkit** of about 250 tools for games, writing, apps, video, music and art. With your OK, Claude looks at your computer, software and subscriptions, and recommends what fits. It checks prices live, and checks for news once a month.

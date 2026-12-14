@@ -47,6 +47,15 @@ Collection `idees`, one document per idea:
 
 Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; fields `{a, b, raison (3–8 words), auto: true, cree}`.
 
+Collection `inspis` (the « Inspirations » view): what inspires the project, with pictures. One document per inspiration: `{titre, type, retenu, source, imgs: [{id, url}], idees: [idea ids], cree}`.
+- `type`: `jeu` (game), `film` (film or series), `perso` (character), `histoire` (history, folklore, a real event), `lieu` (place), `art`, `musique`, `autre`.
+- `retenu`: one or two sentences on what the project takes from it: a principle, a mood, a mechanic, never a copy.
+- `idees`: the cards it inspired. The link lives here only; each card shows « Inspirée par » from it, and the page adds them to the hand-off message.
+- `imgs`: upload with `upload_asset`, like journal screenshots (at most 1920 px, JPEG). Use pictures the user gives, ones you made, or freely licensed ones (Wikimedia Commons, public domain) with the credit in `source`. Never pass a copyrighted image off as free; for a game or film, prefer the user's own screenshot or describe it in `retenu`.
+- New ids: `i` + a short random string.
+
+When the user says the project draws on something (« on s'inspire de… », « like in… », a character, a period, a painting), add or update an inspiration, link it to the matching cards, and say so in one line. Before developing an idea, read the inspirations linked to it.
+
 Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}, dossier?}`. `dossier` is the absolute path of the project's folder on the user's computer. The page uses it to hand a developed idea to a new conversation. Inside claude.ai the page is sandboxed and can only copy the message. Installed as a desktop app (capability `desktop`, permission `full-access`), it shows two buttons:
 - « Discussion dans l'app » opens `claude://code/new?q=…&folder=…`. The app asks to confirm the folder, and the message waits for Enter.
 - « Lancer tout de suite » opens Windows Terminal in `dossier` and starts Claude Code with the message, which is sent at once.
