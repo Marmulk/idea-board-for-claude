@@ -88,6 +88,7 @@ The board is more than storage: you are the user's partner for their ideas. Befo
 | states a lasting preference or a firm « no » | references/project-brief.md |
 | asks which tools, software or services to use, how to make an idea real, what a tool costs, or what's new in tools | references/toolkit.md (with its catalogues in references/toolkit/) |
 | changed computer or subscriptions, or the brief has no `atelier` when you need it | references/setup-scan.md |
+| asks to launch, hand off or run one or more ideas in separate conversations, sessions or agents | references/launch.md |
 
 Principles that hold everywhere:
 - **Propose, don't decide.** The ideas are the user's. Offer variants and opinions, then follow their call. Never change a card's state or content beyond what they asked, except the tracking in section 4.

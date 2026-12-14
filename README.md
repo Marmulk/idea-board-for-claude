@@ -25,7 +25,7 @@ An idea board for Claude Code. You type or dictate an idea. Claude puts it in th
   - the tools that suit your machine and subscriptions;
   - inspirations, risks, and a first step.
 
-  « Keep this one » writes the chosen variant into the idea. Install the board as a desktop app from the Claude app (« Install as app ») and two buttons appear: « Conversation in the app » opens a new Claude conversation in the project's folder with the development ready to send, and « Start right away » starts Claude Code in a terminal there, already working on it. In the browser, the board copies the message instead.
+  « Keep this one » writes the chosen variant into the idea. Install the board as a desktop app from the Claude app (« Install as app ») and two buttons appear: « Conversation in the app » opens a new Claude conversation in the project's folder with the development ready to send, and « Start right away » starts Claude Code in a terminal there, already working on it. In the browser, the board copies the message instead. For conversations that start on their own, ask Claude in any conversation, e.g. « launch these three ideas in separate conversations »: it reads their cards and starts one briefed conversation per idea.
 - **The work log**: each idea has dated work steps with screenshots, optionally shown as before / after pairs. The latest screenshot becomes the card's thumbnail. Click a screenshot to open it full screen. You can zoom (wheel, double-click, + / −) and drag it to look at details.
 - **A skill** that teaches Claude to create your board, read it and keep it up to date.
 - **A method for working with ideas**: a set of guides that Claude reads depending on the situation.
