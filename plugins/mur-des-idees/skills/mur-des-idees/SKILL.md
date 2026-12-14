@@ -46,7 +46,9 @@ Collection `idees`, one document per idea:
 
 Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; fields `{a, b, raison (3–8 words), auto: true, cree}`.
 
-Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}}`.
+Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}, dossier?}`. `dossier` is the absolute path of the project's folder on the user's computer. The page uses it for « Continuer dans un nouveau chat », which opens a new Claude app conversation there through a `claude://code/new?q=…&folder=…` link: the app asks the user to confirm the folder, and the message waits for Enter. When you work in the project's folder and `dossier` is missing or different, write it (merge) and tell the user in a few words.
+
+When a conversation starts with « On reprend une idée de mon mur des idées » / « Let's pick up an idea from my idea board », it came from that button. Read the card by its id (with its `dev`) and the brief, propose a short plan, and wait for the user's go. Set the card to `encours` when work starts (section 4).
 
 Document `reglages/fiche`, the project brief: `{vision, pour, piliers: [...], contraintes: [...], gouts: [...], refus: [...], inspirations: [...], atelier?: {...}, maj}`. See references/project-brief.md; `atelier` (the user's machine, software, connectors, services, Claude plan, budget) is described in references/setup-scan.md.
 

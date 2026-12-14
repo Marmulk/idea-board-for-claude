@@ -432,6 +432,9 @@ g.actif .fil{stroke-width:3.2;filter:drop-shadow(0 0 7px rgba(140,190,255,.7))}
 .dPas{margin:0;font:500 14px/1.5 var(--sf);color:var(--label)}
 .dQ{margin:14px 0 0;font:italic 500 14px/1.5 var(--sf);color:var(--cyan)}
 .dDate{margin:10px 0 0;font:12px var(--sf);color:var(--sec);opacity:.7}
+.dChat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:40px;font:600 13.5px var(--sf);color:var(--label);background:rgba(120,142,196,.08);box-shadow:inset 0 0 0 1px rgba(155,93,229,.5)}
+.dChat:hover{background:rgba(155,93,229,.14)}
+.dChat svg{width:17px;height:17px;flex:none;color:#b98cff}
 .dAttente{margin:0;font:14px/1.5 var(--sf);color:var(--sec);animation:battre 1.6s ease-in-out infinite}
 @keyframes battre{50%{opacity:.45}}
 @media(max-width:700px){#panneau.large{display:block;width:auto}#pLarge{display:none}}
@@ -655,6 +658,17 @@ fr:{
  devPourquoi:'Pourquoi elle colle (ou pas)',devVariantes:'Variantes',devDilemme:'Le vrai choix',devInspi:'Inspirations',devRisques:'Risques',devOutils:'Comment la réaliser',devPas:'Premier pas',
  devCout_S:'Petit',devCout_M:'Moyen',devCout_L:'Gros',devRetenir:'Retenir',devRetenue:'Retenue',devEcartee:'écartée',
  devSans:"Claude n'est pas joignable depuis la page : demande-lui « développe cette idée » dans la conversation.",devErr:"Le développement n'a pas abouti. Réessaie.",devFini:'Idée développée.',
+ devChat:'Continuer dans un nouveau chat',devChatT:"Ouvre une nouvelle conversation dans l'app Claude, dans le dossier du projet, avec ce développement",
+ devChatOk:"Nouveau chat demandé à l'app Claude : confirme le dossier, puis appuie sur Entrée. Le message est aussi copié.",devChatCopie:"Message copié : colle-le dans un nouveau chat, dans le dossier du projet.",
+ pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`On reprend une idée de mon mur des idées${projet?' (projet « '+projet+' »)':''}, avec la skill mur-des-idees.
+Idée : « ${titre} » (id ${id}, thème ${theme})
+${texte}
+
+Développement fait sur le mur :
+${lignes}
+
+Relis la carte sur le mur et la fiche du projet, puis aide-moi à passer à la réalisation : propose un plan court et attends mon go pour commencer par le premier pas.${dossier?'':' (Si tu connais le dossier du projet, enregistre-le dans reglages/mur.dossier.)'}`,
+ cCoeur:'Cœur',cRetenue:'Variante retenue',cVariantes:'Variantes',cChoix:'Le vrai choix',cOutils:'Outils',cPas:'Premier pas',
  devLe:d=>`Développée le ${d}`,devRetenuOk:n=>`Variante « ${n} » retenue.`,devRetenuTxt:(n,c,p)=>`Retenu : ${n}. ${c}${p?'\nPremier pas : '+p:''}`,
  pDev:(ctx,titre,texte,theme,voisins,faits)=>`Tu es le partenaire de création ${ctx}. Développe cette idée pour que son auteur puisse décider. Propose, ne décide pas.
 Idée : « ${titre} » (thème : ${theme})
@@ -745,6 +759,17 @@ en:{
  devPourquoi:'Why it fits (or not)',devVariantes:'Variants',devDilemme:'The real choice',devInspi:'Inspirations',devRisques:'Risks',devOutils:'How to make it',devPas:'First step',
  devCout_S:'Small',devCout_M:'Medium',devCout_L:'Big',devRetenir:'Keep this one',devRetenue:'Kept',devEcartee:'rejected',
  devSans:"Claude can't be reached from the page: ask it to “develop this idea” in the conversation.",devErr:"The development didn't come through. Try again.",devFini:'Idea developed.',
+ devChat:'Continue in a new chat',devChatT:'Opens a new conversation in the Claude app, in the project folder, with this development',
+ devChatOk:'New chat requested from the Claude app: confirm the folder, then press Enter. The message is copied too.',devChatCopie:'Message copied: paste it into a new chat, in the project folder.',
+ pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`Let's pick up an idea from my idea board${projet?' (project “'+projet+'”)':''}, with the mur-des-idees skill.
+Idea: “${titre}” (id ${id}, theme ${theme})
+${texte}
+
+Development made on the board:
+${lignes}
+
+Read the card on the board and the project brief, then help me make it real: propose a short plan and wait for my go before starting with the first step.${dossier?'':' (If you know the project folder, save it in reglages/mur.dossier.)'}`,
+ cCoeur:'Heart',cRetenue:'Kept variant',cVariantes:'Variants',cChoix:'The real choice',cOutils:'Tools',cPas:'First step',
  devLe:d=>`Developed on ${d}`,devRetenuOk:n=>`Variant “${n}” kept.`,devRetenuTxt:(n,c,p)=>`Kept: ${n}. ${c}${p?'\nFirst step: '+p:''}`,
  pDev:(ctx,titre,texte,theme,voisins,faits)=>`You are the creative partner ${ctx}. Develop this idea so its author can decide. Propose, don't decide.
 Idea: “${titre}” (theme: ${theme})
@@ -1510,7 +1535,35 @@ function remplirDev(d){
   liste(t('devRisques'),dev.risques,(li,x)=>{li.textContent=String(x)});
   if(dev.premierPas){titre(t('devPas'));box.append(el('p','dPas',dev.premierPas))}
   if(dev.question)box.append(el('p','dQ',dev.question));
+  const ch=el('button','dChat');ch.type='button';ch.title=t('devChatT');
+  ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 9v6M9 12h6"/></svg>';
+  ch.append(el('span',null,t('devChat')));ch.onclick=()=>continuerChat(sel);box.append(ch);
   if(dev.t)box.append(el('p','dDate',t('devLe',dateJ(dev.t))));
+}
+// Un lien claude://code/new ouvre une conversation neuve dans l'app Claude, dans le dossier du projet, message pré-rempli.
+// L'app demande toujours de confirmer le dossier, et rien n'est envoyé sans Entrée. Le message est copié en secours.
+function messageChat(id){
+  const d=S.idees.get(id),dev=d&&d.dev;if(!dev)return '';
+  const c=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),l=[];
+  if(dev.coeur)l.push(`- ${t('cCoeur')} : ${c(dev.coeur,400)}`);
+  const vs=Array.isArray(dev.variantes)?dev.variantes:[],vr=vs[dev.retenu];
+  if(vr)l.push(`- ${t('cRetenue')} : ${c(vr.nom,60)}. ${c(vr.comment,400)}`);
+  else if(vs.length)l.push(`- ${t('cVariantes')} : `+vs.map(v=>`${c(v.nom,60)}${v.cout?' ('+t('devCout_'+v.cout)+')':''} : ${c(v.comment,240)}`).join(' / '));
+  if(dev.dilemme)l.push(`- ${t('cChoix')} : ${c(dev.dilemme,400)}`);
+  if(Array.isArray(dev.outils)&&dev.outils.length)l.push(`- ${t('cOutils')} : `+dev.outils.map(o=>c(o.outil,60)).join(', '));
+  if(dev.premierPas)l.push(`- ${t('cPas')} : ${c(dev.premierPas,300)}`);
+  const dossier=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
+  return t('pChat',(REG&&REG.projet)||'',d.titre||'',id,d.theme||SANS,c(d.texte,2500),l.join('\n'),dossier).slice(0,9000);
+}
+function continuerChat(id){
+  const msg=messageChat(id);if(!msg)return;
+  const dossier=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
+  const url='claude://code/new?q='+encodeURIComponent(msg)+(dossier?'&folder='+encodeURIComponent(dossier):'');
+  const copie=navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>true,()=>false):Promise.resolve(false);
+  let ouvert=false;
+  try{const w=window.open(url,'_blank');ouvert=!!w}catch(e){}
+  if(!ouvert){try{const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.append(a);a.click();a.remove();ouvert=true}catch(e){}}
+  copie.then(ok=>etat(ouvert?t('devChatOk'):ok?t('devChatCopie'):t('devChatT')));
 }
 // Retenir une variante l'écrit au bas du texte de l'idée, comme le dit la méthode : la carte garde la décision.
 function retenirVariante(i){
