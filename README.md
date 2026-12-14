@@ -33,21 +33,9 @@ One coloured zone per theme, and threads between the ideas that go together. Eac
 
 ## Develop an idea with Claude
 
-<img src="docs/develop_en.png" alt="A development made with Claude" width="320" align="right">
+One click, and Claude lays out the **heart** of the idea, **2 or 3 variants** with their size, the **real choice** to make, the **tools** that fit your computer, the **risks** and a **first step**. Pick a variant with **« Keep this one »** and it goes into your idea. Then ask *"launch it in a new conversation"*: Claude starts working on it, already briefed.
 
-One click, and Claude lays out:
-
-- the **heart** of the idea;
-- **2 or 3 variants**, with their size;
-- the **real choice** to make;
-- the **tools** that fit your computer;
-- **risks** and a **first step**.
-
-Pick a variant with **« Keep this one »**: it goes into your idea.
-
-Then ask *"launch it in a new conversation"* and Claude starts working on it, already briefed.
-
-<br clear="right">
+![A development made with Claude: variants on the left, the real choice, tools and first step on the right](docs/develop_en.png)
 
 ## Every idea keeps its story
 
