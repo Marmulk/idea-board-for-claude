@@ -1,3 +1,5 @@
+<p align="right"><b>English</b> · <a href="README.fr.md">Français</a></p>
+
 <p align="center"><img src="docs/banner.png" alt="Idea board · Mur des idées" width="100%"></p>
 
 <h3 align="center">An idea board that Claude keeps for you.</h3>
@@ -21,7 +23,7 @@ In Claude Code:
 
 Then say: **"Make me an idea board for my project"**. Claude creates your board and gives you the link. That's it.
 
-<sub>Works in English and French · *le mur existe aussi en français*. Needs Claude Code signed in to claude.ai, for example the Code tab of the Claude app.</sub>
+<sub>Works in English and French · [page en français](README.fr.md). Needs Claude Code signed in to claude.ai, for example the Code tab of the Claude app.</sub>
 
 ---
 
