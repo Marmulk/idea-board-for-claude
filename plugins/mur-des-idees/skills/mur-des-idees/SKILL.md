@@ -24,10 +24,11 @@ Once you know the slug, record it in those durable notes so the next session fin
    - `db`: keeps their ideas, threads and settings in the artifact's database (only they can write; anyone they share it with can read);
    - `sample`: lets the page ask Claude for a title, a theme and links when they pin an idea;
    - `dictation`: the microphone button;
-   - `assets`: images in the work log.
+   - `assets`: images in the work log;
+   - `desktop` (optional): lets them install the board as a desktop app from the Claude app. Installed, and only if they then allow it to run programs, the board can open a new conversation, or start Claude Code in a terminal, in their project folder in one click.
    Then `read_declaration`, then `declare_capabilities` with
-   `{"db":{"rules":[{"path":"","read":"view","write":"admin"}]},"dictation":{},"sample":{},"assets":{}}`.
-   Without `db` the board saves nothing; the other three can be left out if the user prefers.
+   `{"db":{"rules":[{"path":"","read":"view","write":"admin"}]},"dictation":{},"sample":{},"assets":{},"desktop":{}}`.
+   Without `db` the board saves nothing; the others can be left out if the user prefers.
 4. Give the user the link. On first open the page shows a welcome screen (language, project name, kind of project, themes). If the user already told you these, you may write `reglages/mur` yourself instead (see the data model) and the welcome screen is skipped.
 
 The board starts private to the user. Sharing is done by the user from claude.ai; you cannot change who sees it.
@@ -46,7 +47,11 @@ Collection `idees`, one document per idea:
 
 Collection `fils` (threads): id is the two idea ids sorted and joined by `--`; fields `{a, b, raison (3–8 words), auto: true, cree}`.
 
-Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}, dossier?}`. `dossier` is the absolute path of the project's folder on the user's computer. The page uses it for « Continuer dans un nouveau chat », which opens a new Claude app conversation there through a `claude://code/new?q=…&folder=…` link: the app asks the user to confirm the folder, and the message waits for Enter. When you work in the project's folder and `dossier` is missing or different, write it (merge) and tell the user in a few words.
+Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}, dossier?}`. `dossier` is the absolute path of the project's folder on the user's computer. The page uses it to hand a developed idea to a new conversation. Inside claude.ai the page is sandboxed and can only copy the message. Installed as a desktop app (capability `desktop`, permission `full-access`), it shows two buttons:
+- « Discussion dans l'app » opens `claude://code/new?q=…&folder=…`. The app asks to confirm the folder, and the message waits for Enter.
+- « Lancer tout de suite » opens Windows Terminal in `dossier` and starts Claude Code with the message, which is sent at once.
+
+When the user asks how to get one-click launching, tell them to install the board from the artifact menu (« Installer comme application ») and to allow it to run programs. When you work in the project's folder and `dossier` is missing or different, write it (merge) and tell the user in a few words.
 
 When a conversation starts with « On reprend une idée de mon mur des idées » / « Let's pick up an idea from my idea board », it came from that button. Read the card by its id (with its `dev`) and the brief, propose a short plan, and wait for the user's go. Set the card to `encours` when work starts (section 4).
 

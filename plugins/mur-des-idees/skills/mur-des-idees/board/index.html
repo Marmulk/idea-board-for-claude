@@ -432,7 +432,11 @@ g.actif .fil{stroke-width:3.2;filter:drop-shadow(0 0 7px rgba(140,190,255,.7))}
 .dPas{margin:0;font:500 14px/1.5 var(--sf);color:var(--label)}
 .dQ{margin:14px 0 0;font:italic 500 14px/1.5 var(--sf);color:var(--cyan)}
 .dDate{margin:10px 0 0;font:12px var(--sf);color:var(--sec);opacity:.7}
-.dChat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:40px;font:600 13.5px var(--sf);color:var(--label);background:rgba(120,142,196,.08);box-shadow:inset 0 0 0 1px rgba(155,93,229,.5)}
+.dChats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:16px}
+.dChat.go{color:#fff;background:linear-gradient(135deg,#9b5de5,#3d8bff);box-shadow:none}
+.dChat.go:hover{filter:brightness(1.1);background:linear-gradient(135deg,#9b5de5,#3d8bff)}
+.dChat.go svg{color:#fff}
+.dChat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:0;min-height:40px;font:600 13.5px var(--sf);color:var(--label);background:rgba(120,142,196,.08);box-shadow:inset 0 0 0 1px rgba(155,93,229,.5)}
 .dChat:hover{background:rgba(155,93,229,.14)}
 .dChat svg{width:17px;height:17px;flex:none;color:#b98cff}
 .dAttente{margin:0;font:14px/1.5 var(--sf);color:var(--sec);animation:battre 1.6s ease-in-out infinite}
@@ -599,6 +603,7 @@ footer #saisie::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ell
   </section>
  </form>
 </div>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 
 <script>
 {
@@ -659,7 +664,16 @@ fr:{
  devCout_S:'Petit',devCout_M:'Moyen',devCout_L:'Gros',devRetenir:'Retenir',devRetenue:'Retenue',devEcartee:'écartée',
  devSans:"Claude n'est pas joignable depuis la page : demande-lui « développe cette idée » dans la conversation.",devErr:"Le développement n'a pas abouti. Réessaie.",devFini:'Idée développée.',
  devChat:'Continuer dans un nouveau chat',devChatT:"Ouvre une nouvelle conversation dans l'app Claude, dans le dossier du projet, avec ce développement",
- devChatOk:"Nouveau chat demandé à l'app Claude : confirme le dossier, puis appuie sur Entrée. Le message est aussi copié.",devChatCopie:"Message copié : colle-le dans un nouveau chat, dans le dossier du projet.",
+ devChatOk:"Discussion ouverte dans l'app Claude : confirme le dossier, puis appuie sur Entrée.",devChatCopie:"Message copié : colle-le dans une nouvelle discussion, dans le dossier du projet.",
+ devChatApp:"Discussion dans l'app",devChatAppT:"Ouvre une nouvelle discussion dans l'app Claude, dans le dossier du projet, avec ce développement (tu confirmes le dossier et tu appuies sur Entrée)",
+ devChatGo:'Lancer tout de suite',devChatGoT:"Ouvre un terminal dans le dossier du projet et lance Claude Code avec ce développement : il se met au travail aussitôt",
+ devChatGoOk:"Claude Code démarre dans un terminal, dans le dossier du projet.",
+ devChatCopier:'Copier pour une nouvelle discussion',devChatCopierT:"Copie le message à coller dans une nouvelle discussion",devChatPasCopie:"La copie a échoué : installe le mur comme application pour lancer la discussion en un clic.",
+ devInstaller:'Installer le mur comme application',devInstallerT:"Une fois installé, le mur peut ouvrir une discussion ou lancer Claude Code en un clic",devOuvrirApp:"Ouvrir l'application du mur",
+ devInstalle:"Mur installé : ouvre-le depuis tes applications, puis autorise-le à lancer des programmes au premier clic.",devInstallErr:"L'installation n'a pas pu se faire depuis ici : utilise « Installer comme application » dans le menu de l'artefact.",
+ devSansDossier:"Le dossier du projet n'est pas encore connu : demande à Claude, dans une discussion ouverte dans ce dossier, de l'enregistrer sur le mur.",
+ devLancerErr:e=>`Le lancement a échoué (${e}). Autorise le mur à lancer des programmes dans ses permissions.`,
+ devCliAbsent:"Claude Code est introuvable sur ce PC. Installe-le (claude.ai/code) puis réessaie.",
  pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`On reprend une idée de mon mur des idées${projet?' (projet « '+projet+' »)':''}, avec la skill mur-des-idees.
 Idée : « ${titre} » (id ${id}, thème ${theme})
 ${texte}
@@ -760,7 +774,16 @@ en:{
  devCout_S:'Small',devCout_M:'Medium',devCout_L:'Big',devRetenir:'Keep this one',devRetenue:'Kept',devEcartee:'rejected',
  devSans:"Claude can't be reached from the page: ask it to “develop this idea” in the conversation.",devErr:"The development didn't come through. Try again.",devFini:'Idea developed.',
  devChat:'Continue in a new chat',devChatT:'Opens a new conversation in the Claude app, in the project folder, with this development',
- devChatOk:'New chat requested from the Claude app: confirm the folder, then press Enter. The message is copied too.',devChatCopie:'Message copied: paste it into a new chat, in the project folder.',
+ devChatOk:'Conversation opened in the Claude app: confirm the folder, then press Enter.',devChatCopie:'Message copied: paste it into a new conversation, in the project folder.',
+ devChatApp:'Conversation in the app',devChatAppT:'Opens a new conversation in the Claude app, in the project folder, with this development (you confirm the folder and press Enter)',
+ devChatGo:'Start right away',devChatGoT:'Opens a terminal in the project folder and starts Claude Code with this development: it gets to work at once',
+ devChatGoOk:'Claude Code is starting in a terminal, in the project folder.',
+ devChatCopier:'Copy for a new conversation',devChatCopierT:'Copies the message to paste into a new conversation',devChatPasCopie:'Copying failed: install the board as an app to start the conversation in one click.',
+ devInstaller:'Install the board as an app',devInstallerT:'Once installed, the board can open a conversation or start Claude Code in one click',devOuvrirApp:'Open the board app',
+ devInstalle:'Board installed: open it from your apps, then allow it to run programs on the first click.',devInstallErr:'Could not install from here: use “Install as app” in the artifact menu.',
+ devSansDossier:'The project folder is not known yet: ask Claude, in a conversation opened in that folder, to save it on the board.',
+ devLancerErr:e=>`Launch failed (${e}). Allow the board to run programs in its permissions.`,
+ devCliAbsent:'Claude Code was not found on this computer. Install it (claude.ai/code) and try again.',
  pChat:(projet,titre,id,theme,texte,lignes,dossier)=>`Let's pick up an idea from my idea board${projet?' (project “'+projet+'”)':''}, with the mur-des-idees skill.
 Idea: “${titre}” (id ${id}, theme ${theme})
 ${texte}
@@ -1535,9 +1558,7 @@ function remplirDev(d){
   liste(t('devRisques'),dev.risques,(li,x)=>{li.textContent=String(x)});
   if(dev.premierPas){titre(t('devPas'));box.append(el('p','dPas',dev.premierPas))}
   if(dev.question)box.append(el('p','dQ',dev.question));
-  const ch=el('button','dChat');ch.type='button';ch.title=t('devChatT');
-  ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 9v6M9 12h6"/></svg>';
-  ch.append(el('span',null,t('devChat')));ch.onclick=()=>continuerChat(sel);box.append(ch);
+  box.append(boutonsChat(sel));
   if(dev.t)box.append(el('p','dDate',t('devLe',dateJ(dev.t))));
 }
 // Un lien claude://code/new ouvre une conversation neuve dans l'app Claude, dans le dossier du projet, message pré-rempli.
@@ -1555,15 +1576,74 @@ function messageChat(id){
   const dossier=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
   return t('pChat',(REG&&REG.projet)||'',d.titre||'',id,d.theme||SANS,c(d.texte,2500),l.join('\n'),dossier).slice(0,9000);
 }
-function continuerChat(id){
+// Dans claude.ai la page est enfermée : elle ne peut ni ouvrir l'app ni lancer un programme.
+// Installé comme application (capacité desktop, accès complet), le mur le peut :
+//  - « Discussion dans l'app » ouvre le lien claude://code/new (dossier à confirmer, Entrée pour envoyer) ;
+//  - « Lancer tout de suite » ouvre un terminal dans le dossier du projet et démarre Claude Code avec le message, envoyé aussitôt.
+let DESK=null;
+const dossierProjet=()=>REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
+const SVG_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 9v6M9 12h6"/></svg>';
+const SVG_GO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const SVG_APP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 8v6M9 11l3 3 3-3M8 21h8"/></svg>';
+function boutonsChat(id){
+  const z=document.createElement('div');z.className='dChats';
+  const bt=(svg,txt,titre,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='dChat'+(cls?' '+cls:'');b.title=titre;b.innerHTML=svg;const s=document.createElement('span');s.textContent=txt;b.append(s);b.onclick=fn;z.append(b);return b};
+  if(DESK&&DESK.childProcess){
+    bt(SVG_CHAT,t('devChatApp'),t('devChatAppT'),()=>chatDansApp(id));
+    bt(SVG_GO,t('devChatGo'),t('devChatGoT'),()=>chatTerminal(id),'go');
+  }else{
+    bt(SVG_CHAT,t('devChatCopier'),t('devChatCopierT'),()=>copierChat(id));
+    const inst=bt(SVG_APP,t('devInstaller'),t('devInstallerT'),()=>installerMur(inst),'go');inst.hidden=true;
+    if(DESK&&DESK.install)DESK.install.state().then(s=>{if(s==='available'||(s==='installed'&&DESK.install.open)){inst.hidden=false;if(s==='installed')inst.querySelector('span').textContent=t('devOuvrirApp')}}).catch(()=>{});
+  }
+  return z;
+}
+// L'icône de l'application installée : une ampoule sur une tuile sombre, aux couleurs du mur.
+function iconeApp(){
+  try{
+    const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+    const f=g.createLinearGradient(0,0,256,256);f.addColorStop(0,'#1b2440');f.addColorStop(1,'#0b1020');
+    g.fillStyle=f;g.beginPath();g.roundRect(8,8,240,240,56);g.fill();
+    const h=g.createRadialGradient(128,104,10,128,104,120);h.addColorStop(0,'rgba(255,214,102,.55)');h.addColorStop(1,'rgba(255,214,102,0)');
+    g.fillStyle=h;g.fillRect(0,0,256,256);
+    g.fillStyle='#ffd166';g.beginPath();g.arc(128,108,52,Math.PI*.8,Math.PI*2.2);g.lineTo(150,170);g.lineTo(106,170);g.closePath();g.fill();
+    g.fillStyle='#9fb3d9';g.beginPath();g.roundRect(104,178,48,14,5);g.fill();g.beginPath();g.roundRect(110,198,36,12,5);g.fill();
+    DESK.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{});
+  }catch(e){}
+}
+function copierChat(id){
   const msg=messageChat(id);if(!msg)return;
-  const dossier=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
+  (navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>true,()=>false):Promise.resolve(false)).then(ok=>etat(ok?t('devChatCopie'):t('devChatPasCopie')));
+}
+async function installerMur(b){
+  try{const s=await DESK.install.state();const r=s==='installed'&&DESK.install.open?await DESK.install.open():await DESK.install.request();if(r==='installed')etat(t('devInstalle'))}catch(e){etat(t('devInstallErr'))}
+}
+function chatDansApp(id){
+  const msg=messageChat(id);if(!msg)return;const dossier=dossierProjet();
   const url='claude://code/new?q='+encodeURIComponent(msg)+(dossier?'&folder='+encodeURIComponent(dossier):'');
-  const copie=navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>true,()=>false):Promise.resolve(false);
-  let ouvert=false;
-  try{const w=window.open(url,'_blank');ouvert=!!w}catch(e){}
-  if(!ouvert){try{const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.append(a);a.click();a.remove();ouvert=true}catch(e){}}
-  copie.then(ok=>etat(ouvert?t('devChatOk'):ok?t('devChatCopie'):t('devChatT')));
+  // rundll32 ouvre le lien par son gestionnaire Windows, sans passer par cmd (qui lirait les % du lien).
+  const p=DESK.childProcess.spawn('rundll32.exe',['url.dll,FileProtocolHandler',url]);
+  p.on('error',e=>etat(t('devLancerErr',String(e&&e.message||e).slice(0,120))));
+  etat(t('devChatOk'));
+}
+async function chatTerminal(id){
+  const dossier=dossierProjet();if(!dossier){etat(t('devSansDossier'));return}
+  // PowerShell 5.1 abîme les guillemets droits passés à un programme : on les remplace.
+  const msg=messageChat(id).replace(/"/g,'”');if(!msg)return;
+  try{
+    const tmp=(await DESK.os.tmpdir()).replace(/[\\/]+$/,''),f=tmp+'\\mur-des-idees-message.txt',ps=tmp+'\\mur-des-idees-lancer.ps1';
+    await DESK.fs.writeFile(f,msg,'utf8');
+    await DESK.fs.writeFile(ps,[
+      '$c=(Get-Command claude -ErrorAction SilentlyContinue).Source',
+      'if(-not $c){$c=(Get-ChildItem "$env:LOCALAPPDATA\\Claude-Data","$env:APPDATA\\Claude" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName}',
+      `if(-not $c){Write-Host "${t('devCliAbsent')}";return}`,
+      '$m=[IO.File]::ReadAllText($args[0],[Text.Encoding]::UTF8)',
+      '& $c $m'].join('\r\n'),'utf8');
+    const args=['-d',dossier,'powershell','-NoExit','-ExecutionPolicy','Bypass','-File',ps,f];
+    const p=DESK.childProcess.spawn('wt.exe',args);
+    p.on('error',()=>{DESK.childProcess.spawn('powershell.exe',['-NoExit','-ExecutionPolicy','Bypass','-File',ps,f],{cwd:dossier}).on('error',e=>etat(t('devLancerErr',String(e&&e.message||e).slice(0,120))))});
+    etat(t('devChatGoOk'));
+  }catch(e){etat(t('devLancerErr',String(e&&e.message||e).slice(0,120)))}
 }
 // Retenir une variante l'écrit au bas du texte de l'idée, comme le dit la méthode : la carte garde la décision.
 function retenirVariante(i){
@@ -1993,6 +2073,7 @@ vue();appliquerReglages(null);
 if(!window.claude||typeof claude.use!=='function'){modeLocal();brancherDictee(null)}
 else{
   claude.use('sample').then(s=>{echantillon=s||null}).catch(()=>{});
+  claude.use('desktop').then(d=>{DESK=d||null;if(DESK&&DESK.app)iconeApp();if(sel&&S.idees.get(sel))remplirDev(S.idees.get(sel))}).catch(()=>{});
   claude.use('dictation').then(brancherDictee).catch(()=>brancherDictee(null));
   claude.use('assets').then(a=>{assets=a||null}).catch(()=>{});
   const minuteur=setTimeout(()=>{if(!S.idees.size)etat(t('lent'))},10000);
