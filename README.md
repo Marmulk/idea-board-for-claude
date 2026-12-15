@@ -61,6 +61,7 @@ While Claude works on your project, it moves the cards along and writes what it 
 <br>
 
 - **A list view**, grouped and sorted, with filters by status and theme.
+- **Status capsules**: on the left of the board, one capsule per status (in progress, to decide, ideas, later, done) shows how many ideas it holds; tap one to list them and jump straight to any card.
 - **One board per project**: tap the board's name to switch boards or start a new one. Each project folder gets its own board: Claude makes one when you talk ideas in a new folder, and the desktop app gives one to every folder you work in with Claude Code.
 
   ![The list view](docs/list_en.png)

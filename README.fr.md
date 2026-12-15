@@ -61,6 +61,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 <br>
 
 - **Une vue liste**, groupée et triée, avec des filtres par état et par thème.
+- **Capsules par état** : à gauche du mur, une capsule par état (en cours, à décider, idées, plus tard, fait) montre combien d’idées elle compte ; touche-la pour les lister et aller droit à une carte.
 - **Un mur par projet** : touche le nom du mur pour changer de mur ou en créer un. Chaque dossier de projet a son mur : Claude en crée un quand tu lui parles d'idées dans un nouveau dossier, et l'application de bureau en donne un à chaque dossier où tu travailles avec Claude Code.
 
   ![La vue liste](docs/list_fr.png)

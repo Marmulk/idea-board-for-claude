@@ -620,6 +620,33 @@ header #murBtn{background:none!important;box-shadow:none!important;padding:2px 4
 #murMenu input:focus{outline:2px solid var(--bleu);outline-offset:0}
 #murMenu form button{height:36px;border:0;border-radius:10px;padding:0 14px;background:var(--bleu);color:#fff;font:600 14px var(--sf);cursor:pointer}
 #murMenu .mmAide{font-size:12px;line-height:1.4;color:var(--sec);padding:4px 10px 6px;margin:0}
+/* ---------- capsules par état ---------- */
+#rail{position:absolute;left:14px;top:14px;z-index:5;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#rail[hidden]{display:none}
+#rail button{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 11px;border:0;border-radius:999px;background:var(--verre);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 4px 14px var(--ombre),0 0 0 .5px var(--sep);color:var(--label);font:500 13.5px var(--sf);cursor:pointer;white-space:nowrap;transition:transform .18s var(--ressort),box-shadow .18s}
+#rail button:hover{transform:translateX(2px)}
+#rail button:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+#rail button[aria-expanded=true]{box-shadow:0 0 0 1.5px var(--c),0 6px 18px var(--ombre)}
+#rail button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+#rail button[data-e=encours] i{animation:pouls2 1.6s ease-in-out infinite}
+#rail button b{font-weight:650;font-variant-numeric:tabular-nums;color:var(--c);min-width:1ch;text-align:right}
+#rail button.zero{opacity:.5}
+#railTiroir{position:absolute;z-index:6;left:14px;top:14px;width:min(320px,calc(100% - 28px));max-height:calc(100% - 28px);display:flex;flex-direction:column;background:var(--eleve);color:var(--label);border-radius:18px;box-shadow:0 0 0 .5px var(--sep),0 18px 50px var(--ombre),0 4px 12px var(--ombre);cursor:default;user-select:text;animation:entre .3s var(--ressort);overflow:hidden}
+#railTiroir[hidden]{display:none}
+#railTiroir h2{display:flex;align-items:center;gap:8px;margin:0;padding:14px 16px 10px;font:650 15px var(--sf);border-bottom:.5px solid var(--sep)}
+#railTiroir h2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+#railTiroir h2 small{color:var(--sec);font-weight:500;margin-right:auto}
+#railTiroir h2 button{width:28px;height:28px;min-width:0;min-height:0;padding:0;box-shadow:none;border:0;border-radius:50%;background:var(--remp);color:var(--sec);font-size:16px;line-height:1;cursor:pointer}
+#railTiroir ul{list-style:none;margin:0;padding:6px;overflow:auto}
+#railTiroir li button{display:grid;grid-template-columns:4px minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;padding:8px 10px 8px 8px;border:0;border-radius:10px;background:none;color:var(--label);cursor:pointer;font:inherit}
+#railTiroir li button:hover,#railTiroir li button:focus-visible{background:var(--remp);outline:none}
+#railTiroir li button[aria-current=true]{background:color-mix(in srgb,var(--bleu) 16%,transparent)}
+#railTiroir li button::before{content:"";grid-row:1/3;border-radius:2px;background:var(--t)}
+#railTiroir li b{font:600 14px/1.3 var(--sf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#railTiroir li span{font-size:12.5px;line-height:1.35;color:var(--sec);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#railTiroir p{margin:0;padding:16px;color:var(--sec);font-size:13.5px}
+#mur.enliste #rail,#mur.eninspis #rail,#mur.enliste #railTiroir,#mur.eninspis #railTiroir{display:none}
+@media(max-width:700px){#rail{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;right:14px;padding-bottom:4px;scrollbar-width:none}#rail button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -645,6 +672,8 @@ header #murBtn{background:none!important;box-shadow:none!important;padding:2px 4
  <div id="monde"><svg id="zones" aria-hidden="true"></svg><svg id="fils" aria-hidden="true"></svg><div id="cartes"></div></div>
  <div id="vide" hidden><span class="epingle"></span><h2 data-t="videT"></h2><p data-t="videP"></p></div>
  <div id="zoom"><button id="zMoins" type="button" data-ta="dezoomer">−</button><button id="zPlus" type="button" data-ta="zoomer">+</button><button id="zTout" type="button" data-t="toutVoir"></button><span class="zSep"></span><button id="annuler" type="button" disabled data-ta="annuler" data-tt="annuler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
+ <nav id="rail" hidden data-ta="railA"></nav>
+ <div id="railTiroir" hidden role="dialog"></div>
  <div id="filtres" hidden role="dialog" data-ta="filtresA"></div>
  <section id="liste" hidden data-ta="listeA">
   <div class="lbarre">
@@ -1029,8 +1058,8 @@ const PRESETS={
 };
 const LANG_NAV=/^fr\b/i.test(navigator.language||'')?'fr':'en';
 let LANG=LANG_NAV;
-Object.assign(TXT.fr,{murBtnT:'Changer de mur',murTitre:'Tes murs',murPrincipal:'Mon mur',murSansNom:'Mur sans nom',murSansDossier:'Pas de dossier',murNomP:'Nouveau mur : son nom',murCreer:'Créer',murMasques:n=>n>1?`${n} murs masqués`:'1 mur masqué',murMasquer:'Masquer ce mur',murChercher:'Chercher mes projets Claude',murCherche:'Recherche des projets…',murTrouves:n=>n>1?`${n} nouveaux murs, un par projet.`:'1 nouveau mur pour un projet.',murRienTrouve:'Chaque projet a déjà son mur.',murProjErr:'Impossible de lire tes projets Claude : l’accès aux fichiers est refusé.',murOuvert:s=>`Mur « ${s} »`,murAide:'Chaque projet a son propre mur. Claude crée celui d’un nouveau dossier quand tu lui parles d’idées dans ce dossier.',murAideApp:'Chaque dossier où tu travailles avec Claude reçoit son mur, tout seul.',pChatMur:id=>`(Ce mur n’est pas le mur principal : ses données sont sous murs/${id}/ : idees, fils, inspis, reglages.)`});
-Object.assign(TXT.en,{murBtnT:'Switch board',murTitre:'Your boards',murPrincipal:'My board',murSansNom:'Untitled board',murSansDossier:'No folder',murNomP:'New board: its name',murCreer:'Create',murMasques:n=>n>1?`${n} hidden boards`:'1 hidden board',murMasquer:'Hide this board',murChercher:'Find my Claude projects',murCherche:'Looking for projects…',murTrouves:n=>n>1?`${n} new boards, one per project.`:'1 new board for a project.',murRienTrouve:'Every project already has its board.',murProjErr:'Can’t read your Claude projects: file access was refused.',murOuvert:s=>`Board “${s}”`,murAide:'Each project has its own board. Claude makes one for a new folder when you talk ideas with it there.',murAideApp:'Every folder you work in with Claude gets its own board, by itself.',pChatMur:id=>`(This isn’t the main board: its data lives under murs/${id}/: idees, fils, inspis, reglages.)`});
+Object.assign(TXT.fr,{murBtnT:'Changer de mur',murTitre:'Tes murs',murPrincipal:'Mon mur',murSansNom:'Mur sans nom',murSansDossier:'Pas de dossier',murNomP:'Nouveau mur : son nom',murCreer:'Créer',murMasques:n=>n>1?`${n} murs masqués`:'1 mur masqué',murMasquer:'Masquer ce mur',murChercher:'Chercher mes projets Claude',murCherche:'Recherche des projets…',murTrouves:n=>n>1?`${n} nouveaux murs, un par projet.`:'1 nouveau mur pour un projet.',murRienTrouve:'Chaque projet a déjà son mur.',murProjErr:'Impossible de lire tes projets Claude : l’accès aux fichiers est refusé.',murOuvert:s=>`Mur « ${s} »`,murAide:'Chaque projet a son propre mur. Claude crée celui d’un nouveau dossier quand tu lui parles d’idées dans ce dossier.',murAideApp:'Chaque dossier où tu travailles avec Claude reçoit son mur, tout seul.',pChatMur:id=>`(Ce mur n’est pas le mur principal : ses données sont sous murs/${id}/ : idees, fils, inspis, reglages.)`,railA:'Idées par état',eIdees:'Idées',railVide:s=>`Aucune idée « ${s} » pour l’instant.`,railFermer:'Fermer'});
+Object.assign(TXT.en,{murBtnT:'Switch board',murTitre:'Your boards',murPrincipal:'My board',murSansNom:'Untitled board',murSansDossier:'No folder',murNomP:'New board: its name',murCreer:'Create',murMasques:n=>n>1?`${n} hidden boards`:'1 hidden board',murMasquer:'Hide this board',murChercher:'Find my Claude projects',murCherche:'Looking for projects…',murTrouves:n=>n>1?`${n} new boards, one per project.`:'1 new board for a project.',murRienTrouve:'Every project already has its board.',murProjErr:'Can’t read your Claude projects: file access was refused.',murOuvert:s=>`Board “${s}”`,murAide:'Each project has its own board. Claude makes one for a new folder when you talk ideas with it there.',murAideApp:'Every folder you work in with Claude gets its own board, by itself.',pChatMur:id=>`(This isn’t the main board: its data lives under murs/${id}/: idees, fils, inspis, reglages.)`,railA:'Ideas by status',eIdees:'Ideas',railVide:s=>`No “${s}” ideas yet.`,railFermer:'Close'});
 
 const t=(k,...a)=>{const x=(TXT[LANG]&&TXT[LANG][k])??TXT.fr[k];return typeof x==='function'?x(...a):(x??k)};
 let THEMES=PRESETS.jeu[LANG].themes.slice();
@@ -1128,7 +1157,7 @@ function compter(){
   const v=[...N.values()].filter(n=>!n.filtre).length;
   $('#compte').textContent=mode==='attente'?t('chargement'):(v<N.size?t('affichees',v,i):t('idees',i))+' · '+t('fils',f);
   $('#vide').hidden=mode==='attente'||i>0;
-  majListe();
+  majListe();majRail();
 }
 function epingle(n){return{x:n.x,y:n.y-n.h/2+1}}
 
@@ -1361,8 +1390,9 @@ function cadrerTout(){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const b of Z){x0=Math.min(x0,b.x);x1=Math.max(x1,b.x+b.w);y0=Math.min(y0,b.y);y1=Math.max(y1,b.y+b.h)}
   const m=libre(),hh=r.height-m.haut-m.bas;
-  V.k=clamp(Math.min((r.width-60)/(x1-x0),(hh-30)/(y1-y0)),.15,1.1);
-  V.x=r.width/2-(x0+x1)/2*V.k;V.y=m.haut+hh/2-(y0+y1)/2*V.k;vue();
+  const g=railGauche(),ww=r.width-g;
+  V.k=clamp(Math.min((ww-60)/(x1-x0),(hh-30)/(y1-y0)),.15,1.1);
+  V.x=g+ww/2-(x0+x1)/2*V.k;V.y=m.haut+hh/2-(y0+y1)/2*V.k;vue();
 }
 function centrerSur(id){
   const n=N.get(id);if(!n)return;
@@ -1476,9 +1506,9 @@ function selectionner(id){
   const avant=sel;
   sel=id;fermerPop();majFocus();remplirPanneau();$('#panneau').hidden=false;grandirTexte();
   if(avant!==id||!focusNiv)cadrerFocus();
-  majListe();
+  majListe();majRail();
 }
-function deselect(){sel=null;$('#panneau').hidden=true;majFocus();majListe()}
+function deselect(){sel=null;$('#panneau').hidden=true;majFocus();majListe();majRail()}
 function majFocus(){
   const etait=focusNiv&&focusNiv.has(sel)?[...focusNiv.keys()].join():'';
   calculerFocus();
@@ -1873,7 +1903,7 @@ document.addEventListener('keydown',e=>{
   if(vis){if(e.key==='Escape')fermerVision();else if(e.key==='ArrowLeft')$('#vPrec').click();else if(e.key==='ArrowRight')$('#vSuiv').click();else if(e.key==='+'||e.key==='=')vZoomer(1.4);else if(e.key==='-')vZoomer(1/1.4);else if(e.key==='0')vAjuster();return}
   if(!$('#iImport').hidden){if(e.key==='Escape')fermerImport();return}
   if(!$('#iFiche').hidden){if(e.key==='Escape')fermerFiche();return}
-  if(e.key==='Escape'){if(!boiteF.hidden)fermerFiltres();else if(lienDepuis)finLien();else if(popFil)fermerPop();else if(sel)deselect()}
+  if(e.key==='Escape'){if(!railT.hidden){fermerRail();return}if(!boiteF.hidden)fermerFiltres();else if(lienDepuis)finLien();else if(popFil)fermerPop();else if(sel)deselect()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!champ){e.preventDefault();annuler()}
 });
 
@@ -2558,6 +2588,81 @@ for(const b of $('#lGroupe').children)b.onclick=()=>{lGrp=b.dataset.g;mettreVue(
 lTri.addEventListener('change',()=>{garderVue();dessinerListe()});
 $('#cherche').addEventListener('input',()=>{majListe();majInspis()});
 mettreVue(affichage);
+/* ---------- capsules par état (à gauche du mur) ---------- */
+var railOk=false,railOuvert=null,tRail=0,railVu=false;
+const rail=$('#rail'),railT=$('#railTiroir');
+function majRail(){if(!railOk||tRail)return;tRail=1;queueMicrotask(()=>{tRail=0;dessinerRail()})}
+function recentRail(d){const j=journalDe(d);return (j.length&&j[j.length-1].t)||d.cree||0}
+const coulRail=e=>e==='idee'?'var(--sec)':COUL_ETAT[e];
+function railGauche(){const r=document.getElementById('rail');if(!r||r.hidden||innerWidth<=700)return 0;const b=r.getBoundingClientRect(),m=mur.getBoundingClientRect();return b.right-m.left+6}
+function hautRail(){return Math.max(14,document.querySelector('header').getBoundingClientRect().bottom-mur.getBoundingClientRect().top+10)}
+function nomEtatRail(e){return e==='idee'?t('eIdees'):ETATS[e]}
+function dessinerRail(){
+  const nb={};for(const e of ORDRE_ETATS)nb[e]=0;
+  for(const d of S.idees.values())nb[etatDe(d)]++;
+  const avant=rail.hidden;rail.hidden=mode==='attente'||!S.idees.size;
+  if(avant&&!rail.hidden&&!railVu){railVu=true;if(!sel)setTimeout(cadrerTout,0)}
+  if(rail.hidden&&!railT.hidden)fermerRail();
+  const focusE=document.activeElement&&document.activeElement.parentElement===rail?document.activeElement.dataset.e:null;
+  rail.style.top=hautRail()+'px';
+  rail.textContent='';
+  for(const e of ORDRE_ETATS){
+    const b=document.createElement('button');b.type='button';b.dataset.e=e;
+    b.style.setProperty('--c',coulRail(e));
+    b.setAttribute('aria-expanded',String(railOuvert===e));b.setAttribute('aria-controls','railTiroir');
+    if(!nb[e])b.classList.add('zero');
+    const n=document.createElement('b');n.textContent=nb[e];
+    b.append(document.createElement('i'),document.createTextNode(nomEtatRail(e)),n);
+    b.onclick=ev=>{ev.stopPropagation();railOuvert===e?fermerRail():ouvrirRail(e,b)};
+    rail.append(b);
+  }
+  if(focusE){const f=rail.querySelector(`[data-e="${focusE}"]`);if(f)f.focus()}
+  if(railOuvert)remplirTiroir();
+}
+function remplirTiroir(){
+  const e=railOuvert,ids=[...S.idees].filter(([,d])=>etatDe(d)===e)
+    .sort((a,b)=>recentRail(b[1])-recentRail(a[1]));
+  railT.textContent='';railT.style.setProperty('--c',coulRail(e));
+  railT.setAttribute('aria-label',nomEtatRail(e));
+  const h=document.createElement('h2'),sm=document.createElement('small'),x=document.createElement('button');
+  sm.textContent=String(ids.length);x.type='button';x.textContent='×';x.setAttribute('aria-label',t('railFermer'));x.onclick=fermerRail;
+  h.append(document.createElement('i'),document.createTextNode(nomEtatRail(e)),sm,x);railT.append(h);
+  if(!ids.length){const p=document.createElement('p');p.textContent=t('railVide',nomEtatRail(e));railT.append(p);return}
+  const ul=document.createElement('ul');
+  for(const [id,d] of ids){
+    const li=document.createElement('li'),b=document.createElement('button'),ti=document.createElement('b');
+    b.type='button';b.dataset.id=id;b.style.setProperty('--t',couleur(d.theme));
+    if(sel===id)b.setAttribute('aria-current','true');
+    ti.textContent=nomDe(d);b.append(ti);
+    const dn=derniereNote(d),desc=(d.texte||'').trim(),sous=dn||(desc!==nomDe(d)?desc:'');
+    if(sous){const sp=document.createElement('span');sp.textContent=sous;b.append(sp)}
+    b.onclick=()=>{const n=N.get(id);if(n&&n.filtre&&(F.e.size||F.t.size)){F.e.clear();F.t.clear();appliquerFiltres()}selectionner(id)};
+    li.append(b);ul.append(li);
+  }
+  railT.append(ul);
+}
+function placerTiroir(b){
+  const r=rail.getBoundingClientRect(),m=mur.getBoundingClientRect();
+  const bas=innerHeight-document.querySelector('footer').getBoundingClientRect().top+10,h=hautRail();
+  if(innerWidth<=700){const top=r.bottom-m.top+8;railT.style.left='14px';railT.style.top=top+'px';railT.style.maxHeight=`calc(100% - ${top+bas}px)`}
+  else{railT.style.left=(r.right-m.left+8)+'px';railT.style.top=h+'px';railT.style.maxHeight=`calc(100% - ${h+bas}px)`}
+}
+function ouvrirRail(e,b){
+  railOuvert=e;if(!boiteF.hidden)fermerFiltres();
+  remplirTiroir();railT.hidden=false;placerTiroir(b);
+  for(const x of rail.children)x.setAttribute('aria-expanded',String(x.dataset.e===e));
+}
+function fermerRail(){
+  const e=railOuvert;railOuvert=null;railT.hidden=true;
+  for(const x of rail.children)x.setAttribute('aria-expanded','false');
+  const b=e&&rail.querySelector(`[data-e="${e}"]`);if(b&&railT.contains(document.activeElement))b.focus();
+}
+railT.addEventListener('pointerdown',e=>e.stopPropagation());
+rail.addEventListener('pointerdown',e=>e.stopPropagation());
+railT.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
+document.addEventListener('pointerdown',e=>{if(!railT.hidden&&!railT.contains(e.target)&&!rail.contains(e.target))fermerRail()});
+addEventListener('resize',()=>{rail.style.top=hautRail()+'px';if(!railT.hidden)placerTiroir()});
+railOk=true;majRail();
 /* ---------- dictée ---------- */
 // 1) la dictée de Claude quand elle est là ; 2) sinon celle du navigateur (Chrome, Edge) ;
 // 3) sinon un message qui explique comment dicter avec Windows.
