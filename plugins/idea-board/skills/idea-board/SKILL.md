@@ -35,6 +35,12 @@ The board starts private to the user. Sharing is done by the user from claude.ai
 
 ## 3. Data model
 
+**One board per project.** One artifact holds several boards; the user picks one from the menu on the board's title. Collection `murs` lists them: `murs/<id>` = `{nom, dossier, cree, auto?, masque?}` (`masque`: hidden from the menu, kept). The main board, id `principal`, keeps its data at the root (`idees`, `fils`, `inspis`, `reglages/…`); every other board keeps the same collections under `murs/<id>/` (`murs/<id>/idees`, `murs/<id>/reglages/mur`…). Everything below is written for the main board: for another board, put `murs/<id>/` in front of every path.
+- **Find the board of the folder you work in**: `db_list` on `murs` and match `dossier` with the working directory (ignore case, slashes and a trailing separator). A board with no `murs` entry yet is the main one.
+- **No board for this folder** and the user talks about ideas for this project: create `murs/<new id>` with `{nom: folder name, dossier: absolute path, cree: now, auto: true}` and write there; tell the user in one line that the project got its own board. Never put a project's ideas on another project's board.
+- The installed desktop app does this by itself: it reads `~/.claude/projects` and gives each Claude Code project folder a board.
+- A message from the board's « Continue in a new chat » button names the board's path when it isn't the main one.
+
 Collection `idees`, one document per idea:
 - `titre` (2–6 words), `texte` (the idea in full), `theme` (one of the board's themes, or "" for none)
 - `etat`: absent = idea, `decider` (to decide), `plustard` (later), `encours` (in progress), `fait` (done; the board shows the label from `reglages/mur.fait`, e.g. "Dans le jeu")

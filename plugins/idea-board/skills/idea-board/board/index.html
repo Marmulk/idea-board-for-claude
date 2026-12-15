@@ -594,15 +594,39 @@ footer button{min-height:44px;border-radius:999px}
  #panneau{bottom:84px}
 }
 footer #saisie::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:600px){header #vues button:not(#reglages){padding:0 7px;font-size:13px}#vues{flex:none}#iOu #titre{flex:1 1 0}#liste,#inspis{padding-top:180px}#iGrille{columns:2 150px;column-gap:10px}.ifiche{margin-bottom:10px}.ifiche .lettre{height:72px;font-size:34px}.fBoite{padding:16px}}
+@media(max-width:600px){header #vues button:not(#reglages){padding:0 7px;font-size:13px}#vues{flex:none}#iOu h1{flex:1 1 0}#liste,#inspis{padding-top:180px}#iGrille{columns:2 150px;column-gap:10px}.ifiche{margin-bottom:10px}.ifiche .lettre{height:72px;font-size:34px}.fBoite{padding:16px}}
 @media(max-width:700px){#iAgir button span{display:none}#iAgir button:not(#filtrer){width:38px;padding:0;justify-content:center}#filtrer{padding:0 12px}#zoom{bottom:112px}#panneau{top:auto;bottom:84px;max-height:calc(100% - 230px)}}
+/* Le sélecteur de mur : le nom du projet, qu'on touche pour passer à un autre mur. */
+header #murBtn{background:none!important;box-shadow:none!important;padding:2px 4px 2px 0!important;min-height:0!important}
+#murBtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;max-width:100%;cursor:pointer;border-radius:10px;padding:2px 4px 2px 0;color:inherit;font:inherit}
+#murBtn #titre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#murBtn .chev{width:18px;height:18px;flex:none;opacity:.55;transition:transform .2s,opacity .2s}
+#murBtn:hover .chev,#murBtn[aria-expanded=true] .chev{opacity:1}
+#murBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#murBtn:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
+#murMenu{position:fixed;z-index:30;top:70px;left:16px;width:min(340px,calc(100% - 32px));max-height:min(72vh,580px);overflow:auto;padding:8px;background:var(--eleve);color:var(--label);border-radius:16px;box-shadow:0 0 0 1px var(--sep),0 18px 50px var(--ombre),0 4px 12px var(--ombre);animation:entre .3s var(--ressort)}
+#murMenu .mmT{font:600 12px var(--sf);color:var(--sec);padding:6px 10px 4px}
+#murMenu .mm{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--label)}
+#murMenu .mm:hover,#murMenu .mm:focus-visible{background:var(--remp2)}
+#murMenu .mm b{font:600 15px/1.3 var(--sf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#murMenu .mm small{grid-column:2;font-size:12px;line-height:1.35;color:var(--sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#murMenu .coche{color:var(--cyan);font-weight:700;text-align:center}
+#murMenu .act b{font-weight:500}
+#murMenu .act .coche{color:var(--sec)}
+#murMenu .masque b{color:var(--sec)}
+#murMenu hr{border:0;border-top:1px solid var(--sep);margin:6px 4px}
+#murMenu form{display:flex;gap:6px;padding:4px 4px 6px}
+#murMenu input{flex:1;height:36px;border:0;border-radius:10px;padding:0 12px;background:var(--remp);color:var(--label);font:15px var(--sf);box-shadow:inset 0 0 0 1px var(--sep)}
+#murMenu input:focus{outline:2px solid var(--bleu);outline-offset:0}
+#murMenu form button{height:36px;border:0;border-radius:10px;padding:0 14px;background:var(--bleu);color:#fff;font:600 14px var(--sf);cursor:pointer}
+#murMenu .mmAide{font-size:12px;line-height:1.4;color:var(--sec);padding:4px 10px 6px;margin:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
  <div class="ilot" id="iOu">
-  <h1 id="titre">Mur des idées</h1>
+  <h1><button id="murBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="murMenu" data-tt="murBtnT"><span id="titre">Mur des idées</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></h1>
   <div id="vues" class="seg" role="group" data-ta="vueGrp"><button type="button" data-v="mur" aria-pressed="true" data-t="mur">Mur</button><button type="button" data-v="liste" aria-pressed="false" data-t="liste">Liste</button><button type="button" data-v="inspis" aria-pressed="false" data-t="inspis">Inspirations</button></div>
   <span id="compte" data-t="chargement">Chargement…</span>
  </div>
@@ -615,6 +639,7 @@ footer #saisie::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ell
   <button id="reglages" class="icone" type="button" data-tt="reglagesT" data-ta="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
  </div>
 </header>
+<div id="murMenu" hidden role="menu" data-ta="murTitre"></div>
 
 <main id="mur" data-ta="murA">
  <div id="monde"><svg id="zones" aria-hidden="true"></svg><svg id="fils" aria-hidden="true"></svg><div id="cartes"></div></div>
@@ -1004,6 +1029,9 @@ const PRESETS={
 };
 const LANG_NAV=/^fr\b/i.test(navigator.language||'')?'fr':'en';
 let LANG=LANG_NAV;
+Object.assign(TXT.fr,{murBtnT:'Changer de mur',murTitre:'Tes murs',murPrincipal:'Mon mur',murSansNom:'Mur sans nom',murSansDossier:'Pas de dossier',murNomP:'Nouveau mur : son nom',murCreer:'Créer',murMasques:n=>n>1?`${n} murs masqués`:'1 mur masqué',murMasquer:'Masquer ce mur',murChercher:'Chercher mes projets Claude',murCherche:'Recherche des projets…',murTrouves:n=>n>1?`${n} nouveaux murs, un par projet.`:'1 nouveau mur pour un projet.',murRienTrouve:'Chaque projet a déjà son mur.',murProjErr:'Impossible de lire tes projets Claude : l’accès aux fichiers est refusé.',murOuvert:s=>`Mur « ${s} »`,murAide:'Chaque projet a son propre mur. Claude crée celui d’un nouveau dossier quand tu lui parles d’idées dans ce dossier.',murAideApp:'Chaque dossier où tu travailles avec Claude reçoit son mur, tout seul.',pChatMur:id=>`(Ce mur n’est pas le mur principal : ses données sont sous murs/${id}/ : idees, fils, inspis, reglages.)`});
+Object.assign(TXT.en,{murBtnT:'Switch board',murTitre:'Your boards',murPrincipal:'My board',murSansNom:'Untitled board',murSansDossier:'No folder',murNomP:'New board: its name',murCreer:'Create',murMasques:n=>n>1?`${n} hidden boards`:'1 hidden board',murMasquer:'Hide this board',murChercher:'Find my Claude projects',murCherche:'Looking for projects…',murTrouves:n=>n>1?`${n} new boards, one per project.`:'1 new board for a project.',murRienTrouve:'Every project already has its board.',murProjErr:'Can’t read your Claude projects: file access was refused.',murOuvert:s=>`Board “${s}”`,murAide:'Each project has its own board. Claude makes one for a new folder when you talk ideas with it there.',murAideApp:'Every folder you work in with Claude gets its own board, by itself.',pChatMur:id=>`(This isn’t the main board: its data lives under murs/${id}/: idees, fils, inspis, reglages.)`});
+
 const t=(k,...a)=>{const x=(TXT[LANG]&&TXT[LANG][k])??TXT.fr[k];return typeof x==='function'?x(...a):(x??k)};
 let THEMES=PRESETS.jeu[LANG].themes.slice();
 const ETATS={idee:t('eIdee'),decider:t('eDecider'),plustard:t('ePlustard'),encours:t('eEncours'),fait:PRESETS.jeu[LANG].fait};
@@ -1022,6 +1050,13 @@ const hist=[],chaines=new Map(),pts=new Map();
 const CLE='mur-idees-v1';
 
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* Plusieurs murs, un par projet. Le premier (« principal ») garde ses données à la racine : idees, fils, inspis, reglages.
+   Les autres vivent sous murs/<id>/… ; la liste est dans la collection murs (nom, dossier, cree, auto, masque). */
+const CLE_MUR='mur-idees-courant',CLE_MURS='mur-idees-murs';
+let MUR='principal';try{MUR=localStorage.getItem(CLE_MUR)||'principal'}catch(e){}
+const MURS=new Map();let UNSUB=[],GEN=0,mursVus=false,regVu=false,voirMasques=false;
+const PRE=()=>MUR==='principal'?'':'murs/'+MUR+'/';
+const suffixe=()=>MUR==='principal'?'':'-'+MUR;
 const filId=(a,b)=>a<b?a+'--'+b:b+'--'+a;
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1041,15 +1076,16 @@ function erreur(e){
 function ecrire(kind,id,data){
   if(data)S[kind].set(id,data);else S[kind].delete(id);
   if(mode==='db'){
-    const k=kind+'/'+id;
+    const k=PRE()+kind+'/'+id;
     const p=(chaines.get(k)||Promise.resolve()).then(()=>data?db.doc(k).set(data):db.doc(k).delete()).catch(erreur);
     chaines.set(k,p);
   }else if(mode==='local')persisterLocal();
 }
-function persisterLocal(){try{localStorage.setItem(CLE,JSON.stringify({idees:[...S.idees],fils:[...S.fils],inspis:[...S.inspis]}))}catch(e){}}
-function chargerLocal(){try{const o=JSON.parse(localStorage.getItem(CLE)||'null');if(o){o.idees.forEach(([k,v])=>S.idees.set(k,v));o.fils.forEach(([k,v])=>S.fils.set(k,v));(o.inspis||[]).forEach(([k,v])=>S.inspis.set(k,v))}}catch(e){}}
+function persisterLocal(){try{localStorage.setItem(CLE+suffixe(),JSON.stringify({idees:[...S.idees],fils:[...S.fils],inspis:[...S.inspis]}))}catch(e){}}
+function chargerLocal(){try{const o=JSON.parse(localStorage.getItem(CLE+suffixe())||'null');if(o){o.idees.forEach(([k,v])=>S.idees.set(k,v));o.fils.forEach(([k,v])=>S.fils.set(k,v));(o.inspis||[]).forEach(([k,v])=>S.inspis.set(k,v))}}catch(e){}}
 function modeLocal(){
-  mode='local';chargerLocal();let r=null;try{r=JSON.parse(localStorage.getItem(CLE_REG)||'null')}catch(e){}appliquerReglages(r);if(!r&&!S.idees.size)setTimeout(()=>ouvrirAccueil('accueil'),0);
+  if(mode!=='local'){try{(JSON.parse(localStorage.getItem(CLE_MURS)||'[]')||[]).forEach(([k,v])=>MURS.set(k,v))}catch(e){}mursVus=true}
+  mode='local';chargerLocal();let r=null;try{r=JSON.parse(localStorage.getItem(CLE_REG+suffixe())||'null')}catch(e){}appliquerReglages(r);majInfoMur();if(!r&&!S.idees.size)setTimeout(()=>ouvrirAccueil('accueil'),0);
   for(const id of S.idees.keys())majCarte(id);
   apresFils();apresInspis();ajuster();relancer(.3);
   etat(t('local'));
@@ -1734,7 +1770,7 @@ function messageChat(id){
   if(dev.premierPas)l.push(`- ${t('cPas')} : ${c(dev.premierPas,300)}`);
   const ins=inspisDe(id);if(ins.length)l.push(`- ${t('inspis')} : `+ins.map(([,x])=>c(x.titre,60)+(x.retenu?' ('+c(x.retenu,160)+')':'')).join(' / '));
   const dossier=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';
-  return t('pChat',(REG&&REG.projet)||'',d.titre||'',id,d.theme||SANS,c(d.texte,2500),l.join('\n'),dossier).slice(0,9000);
+  return (t('pChat',(REG&&REG.projet)||'',d.titre||'',id,d.theme||SANS,c(d.texte,2500),l.join('\n'),dossier)+(MUR==='principal'?'':'\n'+t('pChatMur',MUR))).slice(0,9000);
 }
 // Dans claude.ai la page est enfermée : elle ne peut ni ouvrir l'app ni lancer un programme.
 // Installé comme application (capacité desktop, accès complet), le mur le peut :
@@ -2584,7 +2620,7 @@ function appliquerReglages(r){
   SANS=t('sansTheme');
   Object.assign(ETATS,{idee:t('eIdee'),decider:t('eDecider'),plustard:t('ePlustard'),encours:t('eEncours'),fait:(REG&&REG.fait)||p.fait});
   traduireDOM();
-  $('#titre').textContent=(REG&&REG.projet)||t('titre');
+  $('#titre').textContent=titreMur();
   saisie.placeholder=REG&&REG.projet?t('saisieProjet',REG.projet):t('saisieP');
   for(const b of pEtat.children)b.textContent=ETATS[b.dataset.e];
   remplirSelectThemes();majBoutonFiltre();montrerFils(mur.classList.contains('tousfils'));etatMicro(ecoute);
@@ -2594,9 +2630,10 @@ function appliquerReglages(r){
   if(!boiteF.hidden)remplirFiltres();
 }
 function ecrireReglages(r){
-  appliquerReglages(r);
-  if(mode==='db')db.doc('reglages/mur').set(r).catch(erreur);
-  else{try{localStorage.setItem(CLE_REG,JSON.stringify(r))}catch(e){}}
+  if(!(typeof r.dossier==='string'&&r.dossier.trim())){const m=MURS.get(MUR);if(m&&m.dossier)r={...r,dossier:m.dossier}}
+  appliquerReglages(r);majInfoMur();
+  if(mode==='db')db.doc(PRE()+'reglages/mur').set(r).catch(erreur);
+  else{try{localStorage.setItem(CLE_REG+suffixe(),JSON.stringify(r))}catch(e){}}
 }
 const acc=$('#accueil');let aMode='accueil',aLang=LANG,aGenre='jeu',aListe=[],aSel=new Set();
 const tl=k=>TXT[aLang][k];
@@ -2649,7 +2686,7 @@ function majAccueil(){
 }
 function ouvrirAccueil(m){
   aMode=m;aLang=LANG;aGenre=genreDe(REG);
-  $('#aProjet').value=(REG&&REG.projet)||'';
+  $('#aProjet').value=(REG&&REG.projet)||((MURS.get(MUR)||{}).nom)||'';
   if(m==='accueil'){aListe=[];aSel=new Set()}
   else{const pr=PRESETS[aGenre][aLang].themes;aListe=[...THEMES,...pr.filter(x=>!THEMES.includes(x))];aSel=new Set(THEMES)}
   acc.classList.remove('sort');$('#aEtape1').hidden=false;$('#aEtape2').hidden=true;
@@ -2686,6 +2723,140 @@ $('#aForm').addEventListener('submit',e=>{
   const lent=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{acc.classList.add('sort');setTimeout(()=>{fermerAccueil();ecrireReglages(r);etat(t('regSauve'))},lent?0:380)},lent?0:720);
 });
+/* ---------- murs : un par projet ---------- */
+const murBtn=$('#murBtn'),murMenu=$('#murMenu');
+document.body.append(murMenu);
+function nomMur(id){const m=MURS.get(id);return (m&&m.nom)||(id===MUR&&REG&&REG.projet)||(id==='principal'?t('murPrincipal'):t('murSansNom'))}
+function titreMur(){return (REG&&REG.projet)||((MURS.get(MUR)||{}).nom)||t('titre')}
+const courtDossier=d=>String(d).replace(/[\\/]+$/,'').split(/[\\/]/).slice(-2).join(' / ');
+const normDos=d=>String(d||'').trim().replace(/\\/g,'/').replace(/\/+$/,'').toLowerCase();
+function ecrireMur(id,d){
+  MURS.set(id,d);
+  if(mode==='db')db.doc('murs/'+id).set(d).catch(erreur);
+  else{try{localStorage.setItem(CLE_MURS,JSON.stringify([...MURS]))}catch(e){}}
+  if(!murMenu.hidden)dessinerMenuMurs();
+}
+// Le nom et le dossier du mur ouvert suivent ses réglages (que Claude peut aussi écrire).
+function majInfoMur(){
+  if(!mursVus||(mode==='db'&&!regVu))return;
+  const cur=MURS.get(MUR)||{},nom=((REG&&REG.projet)||cur.nom||'').slice(0,60);
+  const dos=(REG&&typeof REG.dossier==='string'&&REG.dossier.trim())||cur.dossier||'';
+  if(MURS.has(MUR)&&nom===(cur.nom||'')&&dos===(cur.dossier||''))return;
+  ecrireMur(MUR,{...cur,nom,dossier:dos,cree:cur.cree||Date.now()});
+}
+function changerMur(id){
+  fermerMenuMurs();
+  if(id===MUR)return;
+  for(const u of UNSUB){try{u()}catch(e){}}UNSUB=[];GEN++;regVu=false;
+  MUR=id;try{localStorage.setItem(CLE_MUR,id)}catch(e){}
+  if(sel)deselect();
+  if(!acc.hidden)fermerAccueil();
+  for(const k of [...N.keys()])retirerCarte(k);
+  S.idees.clear();S.fils.clear();S.inspis.clear();FICHE=null;hist.length=0;$('#annuler').disabled=true;
+  REG=null;appliquerReglages(null);apresFils();apresInspis();
+  if(mode==='db')abonner(null);else if(mode==='local')modeLocal();
+  etat(t('murOuvert',nomMur(id)));
+}
+function creerMur(nom,dossier,auto){
+  const id=uid('m'),d={nom:String(nom).slice(0,60),dossier:dossier||'',cree:Date.now()};if(auto)d.auto=true;
+  ecrireMur(id,d);return id;
+}
+function listeMurs(){
+  const l=[...MURS].map(([id,m])=>({...m,id}));
+  if(!MURS.has('principal'))l.push({id:'principal',nom:'',cree:0});
+  return l.sort((a,b)=>nomMur(a.id).localeCompare(nomMur(b.id),LANG,{sensitivity:'base'}));
+}
+function itemMur(m,masque){
+  const b=document.createElement('button'),c=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small');
+  b.type='button';b.className='mm'+(masque?' masque':'');b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',String(m.id===MUR));
+  c.className='coche';c.textContent=m.id===MUR?'✓':'';c.setAttribute('aria-hidden','true');
+  n.textContent=nomMur(m.id);sm.textContent=m.dossier?courtDossier(m.dossier):t('murSansDossier');
+  if(m.dossier)b.title=m.dossier;
+  b.append(c,n,sm);
+  b.onclick=()=>{if(masque){const d={...MURS.get(m.id)};delete d.masque;ecrireMur(m.id,d)}changerMur(m.id)};
+  return b;
+}
+function actionMur(icone,texte,fn){
+  const b=document.createElement('button'),c=document.createElement('span'),n=document.createElement('b');
+  b.type='button';b.className='mm act';b.setAttribute('role','menuitem');c.className='coche';c.textContent=icone;c.setAttribute('aria-hidden','true');n.textContent=texte;
+  b.append(c,n);b.onclick=fn;return b;
+}
+function dessinerMenuMurs(){
+  const focus=document.activeElement&&murMenu.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'?document.activeElement.value:null;
+  murMenu.textContent='';
+  const tt=document.createElement('div');tt.className='mmT';tt.textContent=t('murTitre');murMenu.append(tt);
+  const l=listeMurs(),vis=l.filter(m=>!m.masque||m.id===MUR),mas=l.filter(m=>m.masque&&m.id!==MUR);
+  for(const m of vis)murMenu.append(itemMur(m,false));
+  if(mas.length){
+    murMenu.append(actionMur(voirMasques?'▾':'▸',t('murMasques',mas.length),()=>{voirMasques=!voirMasques;dessinerMenuMurs()}));
+    if(voirMasques)for(const m of mas)murMenu.append(itemMur(m,true));
+  }
+  murMenu.append(document.createElement('hr'));
+  const f=document.createElement('form'),i=document.createElement('input'),ok=document.createElement('button');
+  i.placeholder=t('murNomP');i.maxLength=60;i.setAttribute('aria-label',t('murNomP'));ok.type='submit';ok.textContent=t('murCreer');
+  f.append(i,ok);murMenu.append(f);
+  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}changerMur(creerMur(v,''))};
+  if(focus!==null){i.value=focus;i.focus()}
+  if(DESK&&DESK.fs)murMenu.append(actionMur('⟳',t('murChercher'),async()=>{etat(t('murCherche'));const n=await chercherProjets(true);etat(n<0?t('murProjErr'):n?t('murTrouves',n):t('murRienTrouve'))}));
+  if(MUR!=='principal')murMenu.append(actionMur('–',t('murMasquer'),()=>{ecrireMur(MUR,{...MURS.get(MUR),masque:true});changerMur('principal')}));
+  const p=document.createElement('p');p.className='mmAide';p.textContent=DESK&&DESK.fs?t('murAideApp'):t('murAide');murMenu.append(p);
+}
+function placerMenuMurs(){const r=murBtn.getBoundingClientRect();murMenu.style.left=Math.max(12,Math.min(r.left-8,innerWidth-murMenu.offsetWidth-12))+'px';murMenu.style.top=(r.bottom+14)+'px'}
+function ouvrirMenuMurs(){
+  dessinerMenuMurs();murMenu.hidden=false;placerMenuMurs();murBtn.setAttribute('aria-expanded','true');
+  const f=murMenu.querySelector('.mm[aria-checked=true]')||murMenu.querySelector('.mm');if(f)f.focus();
+  if(DESK&&DESK.fs)chercherProjets(false);
+}
+function fermerMenuMurs(){if(murMenu.hidden)return;murMenu.hidden=true;murBtn.setAttribute('aria-expanded','false')}
+murBtn.onclick=e=>{e.stopPropagation();murMenu.hidden?ouvrirMenuMurs():fermerMenuMurs()};
+document.addEventListener('pointerdown',e=>{if(!murMenu.hidden&&!murMenu.contains(e.target)&&!murBtn.contains(e.target))fermerMenuMurs()},true);
+murMenu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.stopPropagation();fermerMenuMurs();murBtn.focus();return}
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  const l=[...murMenu.querySelectorAll('.mm,input')],k=l.indexOf(document.activeElement);
+  e.preventDefault();const n=l[(k+(e.key==='ArrowDown'?1:-1)+l.length)%l.length];if(n)n.focus();
+});
+addEventListener('resize',()=>{if(!murMenu.hidden)placerMenuMurs()});
+
+/* Dans l'app installée : chaque dossier où l'on a travaillé avec Claude Code (~/.claude/projects) reçoit son mur.
+   Les dossiers temporaires sont ignorés. */
+let chercheEnCours=false;
+// Le nom d'un projet Claude Code est son chemin, chaque signe autre qu'une lettre ou un chiffre changé en « - »
+// (C:\\Users\\x\\Mon jeu → C--Users-x-Mon-jeu). On retrouve le vrai dossier en descendant le disque, nom après nom.
+const encProjet=x=>x.replace(/[^a-zA-Z0-9]/g,'-');
+async function decoderProjet(fs,nom){
+  let m=nom.match(/^([A-Za-z])--(.*)$/),cur,sep,reste;
+  if(m){cur=m[1].toUpperCase()+':\\';sep='\\';reste=m[2]}else if(nom[0]==='-'){cur='/';sep='/';reste=nom.slice(1)}else return '';
+  const descendre=async(cur,reste,prof)=>{
+    if(!reste)return cur;if(prof>12)return '';
+    let es;try{es=await fs.readdir(cur)}catch(e){return ''}
+    const c=es.filter(e=>e.isDirectory&&(reste===encProjet(e.name)||reste.startsWith(encProjet(e.name)+'-'))).sort((a,b)=>b.name.length-a.name.length);
+    for(const e of c){const k=encProjet(e.name),r=await descendre(cur.replace(/[\\/]+$/,'')+sep+e.name,reste===k?'':reste.slice(k.length+1),prof+1);if(r)return r}
+    return '';
+  };
+  return descendre(cur,reste,0);
+}
+async function chercherProjets(manuel){
+  const fs=fsDesk();if(!fs||mode!=='db'||!mursVus||chercheEnCours)return 0;
+  if(!manuel){try{if(await DESK.permissions.state('full-access')!=='granted')return 0}catch(e){return 0}}
+  chercheEnCours=true;
+  try{
+    let dirs,home='';
+    try{dirs=await fs.readdir('~/.claude/projects')}catch(e){return manuel?-1:0}
+    try{home=normDos(await DESK.os.homedir())}catch(e){}
+    const connus=new Set([...MURS.values()].map(m=>normDos(m.dossier)).filter(Boolean));
+    if(REG&&REG.dossier)connus.add(normDos(REG.dossier));
+    let n=0;
+    for(const d of dirs){
+      if(!d.isDirectory)continue;
+      const cwd=await decoderProjet(fs,d.name),k=normDos(cwd);
+      if(!k||k===home||connus.has(k)||/\/(appdata|temp|tmp|scratch[^/]*)(\/|$)/.test(k)||/^\/tmp\//.test(k))continue;
+      connus.add(k);creerMur(cwd.replace(/[\\/]+$/,'').split(/[\\/]/).pop(),cwd.replace(/[\\/]+$/,''),true);n++;
+    }
+    return n;
+  }finally{chercheEnCours=false}
+}
+
 /* ---------- démarrage ---------- */
 addEventListener('resize',()=>{if(popFil)placerPop()});
 vue();appliquerReglages(null);
@@ -2699,17 +2870,27 @@ else{
   claude.use('db').then(base=>{
     if(!base){clearTimeout(minuteur);modeLocal();return}
     db=base;mode='db';compter();
+    const um=db.collection('murs').onSnapshot(s=>{
+      for(const ch of s.docChanges()){const id=ch.doc.id;if(ch.type==='removed')MURS.delete(id);else if(!ch.doc.metadata.hasPendingWrites)MURS.set(id,{...ch.doc.data()})}
+      if(!s.metadata.fromCache&&!mursVus){mursVus=true;if(MUR!=='principal'&&!MURS.has(MUR)){changerMur('principal');return}setTimeout(()=>chercherProjets(false),1500)}
+      majInfoMur();$('#titre').textContent=titreMur();if(!murMenu.hidden)dessinerMenuMurs();
+    },()=>{});
+    abonner(minuteur);
+  }).catch(()=>{clearTimeout(minuteur);modeLocal()});
+}
+function abonner(minuteur){
+    const g=++GEN;
     const vu={idees:false,fils:false,reglages:false};let cadre=false,regDoc=null,accueilVu=false;
     const pret=()=>vu.idees&&vu.fils&&vu.reglages;
     const siPret=()=>{
-      if(!pret())return;clearTimeout(minuteur);
+      if(!pret())return;if(minuteur)clearTimeout(minuteur);
       if(!cadre){cadre=true;ajuster();etat(t('aide'))}
       // Premier passage : un mur neuf, sans réglages ni idées, ouvre l'accueil.
       if(!accueilVu){accueilVu=true;appliquerReglages(regDoc);if(!regDoc&&!S.idees.size)ouvrirAccueil('accueil')}
     };
     const memes=(a,b)=>{const ks=new Set([...Object.keys(a),...Object.keys(b)]);for(const k of ks)if(JSON.stringify(a[k])!==JSON.stringify(b[k]))return false;return true};
     const recu=(kind,snap)=>{
-      let structure=false;
+      if(g!==GEN)return;let structure=false;
       for(const ch of snap.docChanges()){
         const id=ch.doc.id;
         if(ch.type==='removed'){if(S[kind].has(id)){S[kind].delete(id);structure=true;if(kind==='idees')retirerCarte(id)}continue}
@@ -2725,21 +2906,21 @@ else{
       // Le mur ne se réarrange que si une idée ou un fil apparaît ou disparaît : jamais pour un simple déplacement enregistré.
       if(structure&&cadre||premier)relancer(.25);
     };
-    const oups=e=>{clearTimeout(minuteur);if(e&&e.code==='revoked')etat(t('injoignable'));else erreur(e)};
-    db.collection('idees').onSnapshot(s=>recu('idees',s),oups);
-    db.collection('fils').onSnapshot(s=>recu('fils',s),oups);
-    db.collection('inspis').onSnapshot(s=>{
-      let ch=false;
+    const oups=e=>{if(g!==GEN)return;if(minuteur)clearTimeout(minuteur);if(e&&e.code==='revoked')etat(t('injoignable'));else erreur(e)};
+    const garde=u=>{if(typeof u==='function')UNSUB.push(u)};
+    garde(db.collection(PRE()+'idees').onSnapshot(s=>recu('idees',s),oups));
+    garde(db.collection(PRE()+'fils').onSnapshot(s=>recu('fils',s),oups));
+    garde(db.collection(PRE()+'inspis').onSnapshot(s=>{
+      if(g!==GEN)return;let ch=false;
       for(const c of s.docChanges()){const id=c.doc.id;if(c.type==='removed'){if(S.inspis.delete(id))ch=true;continue}if(c.doc.metadata.hasPendingWrites)continue;const d={...c.doc.data()},av=S.inspis.get(id);if(av&&memes(av,d))continue;S.inspis.set(id,d);ch=true}
       if(ch)apresInspis();
-    },oups);
-    db.collection('reglages').onSnapshot(s=>{
-      let change=false;
+    },oups));
+    garde(db.collection(PRE()+'reglages').onSnapshot(s=>{
+      if(g!==GEN)return;let change=false;
       for(const ch of s.docChanges()){if(ch.doc.id==='fiche'){FICHE=ch.type==='removed'?null:{...ch.doc.data()};continue}if(ch.doc.id!=='mur'||ch.doc.metadata.hasPendingWrites)continue;regDoc=ch.type==='removed'?null:{...ch.doc.data()};change=true}
       if(change&&(accueilVu||regDoc))appliquerReglages(regDoc);
-      if(!s.metadata.fromCache){const avant=cadre;vu.reglages=true;siPret();if(!avant&&cadre)relancer()}
-    },oups);
-  }).catch(()=>{clearTimeout(minuteur);modeLocal()});
+      if(!s.metadata.fromCache){const avant=cadre;vu.reglages=true;regVu=true;majInfoMur();siPret();if(!avant&&cadre)relancer()}
+    },oups));
 }
 }
 </script>

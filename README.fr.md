@@ -61,6 +61,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 <br>
 
 - **Une vue liste**, groupée et triée, avec des filtres par état et par thème.
+- **Un mur par projet** : touche le nom du mur pour changer de mur ou en créer un. Chaque dossier de projet a son mur : Claude en crée un quand tu lui parles d'idées dans un nouveau dossier, et l'application de bureau en donne un à chaque dossier où tu travailles avec Claude Code.
 
   ![La vue liste](docs/list_fr.png)
 - **Les inspirations** : une troisième vue, une planche d'images de ce qui inspire le projet (jeux, personnages, histoire, lieux, art, musique), chacune avec ce qu'on en retient et reliée aux idées qu'elle a inspirées. Chaque idée affiche « Inspirée par ». Donne une idée à Claude et demande-lui une planche d'inspiration : il cherche lui-même les œuvres du genre et d'autres sources, choisit ce qu'on en retient et remplit la planche avec des images.
@@ -80,7 +81,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 
 - **Un rappel** (hook) : à chaque message, un `echo` d'un court texte qui rappelle à Claude de regarder le mur. Il ne lit rien, n'écrit rien et ne contacte aucun serveur. Il marche sous macOS, Linux et Windows.
 - **La skill** n'utilise que les outils d'artifacts claude.ai de Claude, sur ton compte, pour publier ton mur, lire et écrire sa base de données, et déposer les captures du journal. Elle ne télécharge rien et n'installe aucun paquet.
-- **La page** (`board/index.html`) est du HTML, CSS et JavaScript lisible, sans script, police ni traceur externe. Installée comme application de bureau, elle ne peut lancer des programmes que si tu l'y autorises, et seulement pour ses deux boutons de lancement. Avec la même autorisation, et seulement si tu coches « Garder une copie à jour », elle écrit `.mur-des-idees/` dans le dossier du projet et lit ce qu'un autre assistant y a préparé.
+- **La page** (`board/index.html`) est du HTML, CSS et JavaScript lisible, sans script, police ni traceur externe. Installée comme application de bureau, elle ne peut lancer des programmes que si tu l'y autorises, et seulement pour ses deux boutons de lancement. Avec la même autorisation, elle liste tes dossiers de projets Claude Code (`~/.claude/projects`) pour donner un mur à chacun, et seulement si tu coches « Garder une copie à jour », elle écrit `.mur-des-idees/` dans le dossier du projet et lit ce qu'un autre assistant y a préparé.
 - **Tes données** : le mur est privé. Toi seul le vois, sauf si tu le partages depuis claude.ai ; ceux avec qui tu le partages peuvent le lire mais pas le modifier. Tes idées vivent dans la base de données de ta page, sur ton compte.
 
 Tu peux aussi installer depuis un terminal : `claude plugin marketplace add Marmulk/idea-board-for-claude`, puis `claude plugin install idea-board@idea-board`.

@@ -61,6 +61,7 @@ While Claude works on your project, it moves the cards along and writes what it 
 <br>
 
 - **A list view**, grouped and sorted, with filters by status and theme.
+- **One board per project**: tap the board's name to switch boards or start a new one. Each project folder gets its own board: Claude makes one when you talk ideas in a new folder, and the desktop app gives one to every folder you work in with Claude Code.
 
   ![The list view](docs/list_en.png)
 - **Inspirations**: a third view, a picture board of what inspires the project (games, characters, history, places, art, music), each with what you take from it and threads to the ideas it inspired. Each idea shows « Inspired by ». Give Claude an idea and ask for an inspiration board: it researches similar works and other sources, picks what to take from each, and fills the board with pictures.
@@ -80,7 +81,7 @@ While Claude works on your project, it moves the cards along and writes what it 
 
 - **A reminder** (hook): on each message, one `echo` of a short text that reminds Claude to check the board. It reads nothing, writes nothing and reaches no network host. It works on macOS, Linux and Windows.
 - **The skill** uses only Claude's own claude.ai artifact tools, on your account, to publish your board, read and write its database, and upload log screenshots. It downloads nothing and installs no package.
-- **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript, with no external scripts, fonts or trackers. Installed as a desktop app, it can launch programs only if you allow it, and only for its two launch buttons. With the same permission, and only if you tick « Keep an up-to-date copy », it writes `.mur-des-idees/` in your project folder and reads what another assistant prepared there.
+- **The page** (`board/index.html`) is plain, readable HTML, CSS and JavaScript, with no external scripts, fonts or trackers. Installed as a desktop app, it can launch programs only if you allow it, and only for its two launch buttons. With the same permission it lists your Claude Code project folders (`~/.claude/projects`) to give each its board, and only if you tick « Keep an up-to-date copy », it writes `.mur-des-idees/` in your project folder and reads what another assistant prepared there.
 - **Your data**: the board is private. Only you can see it unless you share it from claude.ai, and anyone you share it with can read it but not change it. Your ideas live in your page's database, on your account.
 
 You can also install from a terminal: `claude plugin marketplace add Marmulk/idea-board-for-claude`, then `claude plugin install idea-board@idea-board`.
