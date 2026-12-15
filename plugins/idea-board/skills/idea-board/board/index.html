@@ -273,13 +273,46 @@ footer button{min-height:46px}
 
 #iVide{max-width:520px;margin:70px auto;text-align:center;color:var(--sec)}
 #iVide h2{margin:0 0 8px;color:var(--label);font:700 22px/1.2 var(--sf)}
+/* Échanger avec un autre assistant (import, export). */
+#iImport{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:default;animation:fondu .2s ease-out}
+#iImport[hidden]{display:none}
+.mBoite{width:min(720px,100%)}
+.mBoite.survol{box-shadow:inset 0 0 0 2px var(--bleu),0 24px 60px rgba(0,0,0,.6)}
+.mTitre{margin:0;font:700 21px/1.2 var(--sf);color:var(--label)}
+.mIntro{margin:0}
+.mBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mBtn{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:var(--remp);color:var(--bleu);font:500 14px var(--sf);cursor:pointer}
+.mBtn:focus-within{outline:2px solid var(--bleu);outline-offset:2px}
+.mBtn input{position:absolute;width:1px;height:1px;opacity:0}
+.mCase{display:flex;gap:9px;align-items:center;margin-top:6px;font:400 14px/1.35 var(--sf);color:var(--label);cursor:pointer}
+.mCase input{flex:none;width:18px;height:18px;accent-color:var(--bleu)}
+.mChemin{display:block;margin-top:7px;padding:6px 10px;border-radius:8px;background:#0c1324;font:400 12px/1.4 ui-monospace,Consolas,monospace;color:var(--sec);overflow-wrap:anywhere}
+.mOkMsg{margin:8px 0 0;font:400 13px var(--sf);color:#3ddc84}
+.mOkMsg:empty{display:none}
+#mMsg{margin:14px 0 0;font:500 14px/1.4 var(--sf);color:#ffb340}
+#mListe h4{margin:16px 0 6px;font:600 13px var(--sf);color:var(--sec)}
+.mL{display:grid;grid-template-columns:auto 64px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:12px;cursor:pointer}
+.mL:hover{background:var(--remp)}
+.mL.bloque{opacity:.6;cursor:default}
+.mL input{width:18px;height:18px;accent-color:var(--bleu)}
+.mV{display:grid;place-items:center;width:64px;height:48px;border-radius:8px;overflow:hidden;background:#0c1324;color:color-mix(in srgb,var(--c) 80%,#fff);font:700 22px var(--sf);box-shadow:inset 0 0 0 1px var(--sep)}
+.mV img{display:block;width:100%;height:100%;object-fit:cover}
+.mD{display:block;min-width:0}
+.mD b{display:block;margin-top:1px;font:600 15px/1.25 var(--sf);color:var(--label);overflow-wrap:anywhere}
+.mD .ret{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:400 13px/1.35 var(--sf);color:var(--sec)}
+.mD small{display:block;margin-top:3px;font:400 12px/1.35 var(--sf);color:var(--sec)}
+.mD small.mAl{color:#ffb340}
+.mBas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.mEsp{flex:1}
+#mOk{background:var(--bleu);color:#fff;font-weight:600}
+#iImporter.pret::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:#ffb340;box-shadow:0 0 8px #ffb340}
 /* La fiche d'une inspiration. */
-#iFiche{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:default;animation:fondu .2s ease-out}
+#iFiche{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:default;animation:fondu .2s ease-out}
 #iFiche[hidden]{display:none}
 .fBoite{width:min(640px,100%);max-height:100%;overflow:auto;padding:20px 22px 22px;border-radius:22px;background:linear-gradient(180deg,#172138,#121a2c);box-shadow:inset 0 0 0 1px var(--sep),0 24px 60px rgba(0,0,0,.6);animation:entre .35s var(--ressort);scrollbar-width:thin}
 .fTete{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 #fType{height:34px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 80%,#fff);font:600 14px var(--sf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
-#fFermer{margin-left:auto;width:36px;min-height:36px;padding:0;font-size:22px;line-height:1}
+#fFermer,#mFermer{margin-left:auto;width:36px;min-height:36px;padding:0;font-size:22px;line-height:1}
 #fTitre{width:100%;padding:4px 0;border:0;background:none;color:var(--label);font:700 24px/1.2 var(--sf);letter-spacing:-.01em}
 #fTitre:focus-visible,#fRetenu:focus-visible,#fSource:focus-visible{outline:0;box-shadow:0 2px 0 var(--bleu)}
 .fBoite h3{margin:16px 0 7px;font:600 13px var(--sf);color:var(--sec)}
@@ -596,10 +629,35 @@ footer #saisie::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ell
   <div id="lCorps"></div>
  </section>
  <section id="inspis" hidden data-ta="inspisA">
-  <div class="ibarre"><div id="iTypes" role="group" data-ta="fType"></div><button id="iNouvelle" type="button" data-t="iNouvelle"></button></div>
+  <div class="ibarre"><div id="iTypes" role="group" data-ta="fType"></div><button id="iImporter" type="button" data-t="impBtn"></button><button id="iNouvelle" type="button" data-t="iNouvelle"></button></div>
   <div id="iGrille"></div>
   <div id="iVide" hidden><h2 data-t="iVideT"></h2><p data-t="iVideP"></p></div>
  </section>
+ <div id="iImport" hidden role="dialog" aria-modal="true" data-ta="impTitre">
+  <div class="fBoite mBoite">
+   <div class="fTete"><h2 class="mTitre" data-t="impTitre"></h2><button id="mFermer" type="button" data-ta="fFermer">×</button></div>
+   <p class="fAide mIntro" data-t="impIntro"></p>
+   <div id="mSources">
+    <h3 data-t="expTitre"></h3>
+    <p class="fAide" data-t="expAide"></p>
+    <div id="mDesk" hidden>
+     <label class="mCase"><input id="mSync" type="checkbox"><span data-t="expSync"></span></label>
+     <code id="mChemin" class="mChemin"></code>
+     <div class="mBtns"><button id="mEcrire" type="button" data-t="expEcrire"></button></div>
+    </div>
+    <div id="mWeb" class="mBtns"><button id="mTelech" type="button" data-t="expTelech"></button><button id="mCopier" type="button" data-t="expCopier"></button></div>
+    <p id="mSansDos" class="fAide" hidden data-t="expSansDos"></p>
+    <p id="mExpMsg" class="mOkMsg" aria-live="polite"></p>
+    <h3 data-t="impSousTitre"></h3>
+    <p class="fAide" data-t="impAide"></p>
+    <div id="mDeskImp" hidden><code id="mCheminImp" class="mChemin"></code><p id="mEtatImp" class="fAide"></p><div class="mBtns"><button id="mLireImp" type="button" data-t="impLire"></button></div></div>
+    <div id="mChoix" class="mBtns"><label class="mBtn"><span data-t="impDossier"></span><input id="mDos" type="file" webkitdirectory multiple></label><label class="mBtn"><span data-t="impFichiers"></span><input id="mFic" type="file" multiple accept=".json,application/json,image/*"></label></div>
+   </div>
+   <p id="mMsg" hidden></p>
+   <div id="mListe"></div>
+   <div class="mBas"><button id="mAutre" type="button" data-t="impAutre" hidden></button><span class="mEsp"></span><button id="mAnnuler" type="button" data-t="abandon"></button><button id="mOk" type="button" hidden></button></div>
+  </div>
+ </div>
  <div id="iFiche" hidden role="dialog" aria-modal="true" data-ta="fA">
   <div class="fBoite">
    <div class="fTete"><select id="fType" data-ta="fType"></select><button id="fFermer" type="button" data-ta="fFermer">×</button></div>
@@ -714,7 +772,7 @@ const NS='http://www.w3.org/2000/svg';
 /* ---------- langues : français et anglais ---------- */
 const TXT={
 fr:{
- titre:'Mur des idées',vueGrp:'Affichage',mur:'Mur',liste:'Liste',inspis:'Inspirations',inspisA:'Les inspirations du projet',iNouvelle:'Nouvelle inspiration',iNouvelleC:'Nouvelle',iTous:'Toutes',iT_jeu:'Jeu',iT_film:'Film, série',iT_perso:'Personnage',iT_histoire:'Histoire',iT_lieu:'Lieu',iT_art:'Art',iT_musique:'Musique',iT_autre:'Autre',iVideT:'Aucune inspiration pour l’instant',iVideP:'Garde ici ce qui inspire le projet : un jeu, un personnage, un fait historique, un lieu, un tableau… avec des images et ce que tu en retiens. Tu peux aussi le dire à Claude : « on s’inspire de… ».',iAucuneCorr:'Aucune inspiration ne correspond.',fA:'Fiche d’inspiration',fType:'Type d’inspiration',fFermer:'Fermer',fTitreP:'Son nom : une œuvre, un personnage, un lieu…',fImages:'Images',fAjoutImg:'Ajouter des images',fColler:'Tu peux aussi coller une image (Ctrl+V) ou en glisser une ici.',fRetirerImg:'Retirer l’image',fRetenu:'Ce qu’on en retient',fRetenuP:'Un principe, une ambiance, une mécanique : jamais une copie.',fIdees:'Les idées qu’elle inspire',fRelier:'Relier une idée…',fDelier:'Délier',fSource:'Source ou lien',fSourceP:'Facultatif : un lien, un livre, une date…',fSuppr:'Supprimer l’inspiration',iSupprimee:'Inspiration supprimée.',inspiPar:'Inspirée par',pInspiSel:'Relier une inspiration…',iAjouterBib:'+ Inspirations',iDansBib:'✓ Dans les inspirations',iAjoutee:'Ajoutée aux inspirations.',iEnvoi:'Envoi des images…',iSansNom:'Sans nom',chargement:'Chargement…',
+ impBtn:'Importer, exporter',impTitre:'Échanger avec un autre assistant',impIntro:'Codex ou un autre assistant ne peut pas ouvrir ton mur. Donne-lui un fichier, et ramène ici ce qu’il prépare : des inspirations, ou des images de tes idées.',expTitre:'Donner le mur',expAide:'Le fichier contient tes idées, ta fiche de projet et tes inspirations, sans les images, et explique la forme attendue au retour.',expSync:'Garder une copie à jour dans le dossier du projet',expEcrire:'Écrire maintenant',expTelech:'Télécharger mur-des-idees.json',expCopier:'Copier le texte',expSansDos:'Le dossier du projet n’est pas noté sur le mur : demande à Claude de le noter, et le mur pourra écrire sa copie dedans.',expEcrit:'Copie écrite dans le dossier du projet.',expSyncOk:'Copie écrite. Elle se met à jour toute seule tant que l’app est ouverte.',expSyncOff:'La copie ne sera plus mise à jour.',expSyncErr:m=>`Impossible d’écrire : ${m}`,expTelechOk:'Fichier téléchargé : mets-le dans le dossier du projet.',expPasTelech:'Le téléchargement est bloqué ici : copie plutôt le texte.',expCopie:'Copié : colle-le dans un fichier mur-des-idees.json du projet.',expPasCopie:'La copie est refusée par le navigateur.',impSousTitre:'Ramener ce qu’il a préparé',impAide:'Un dossier avec un fichier inspirations.json et ses images. Rien n’est ajouté avant que tu valides.',impLire:'Lire ce qui a été préparé',impPret:'Quelque chose t’attend dans ce dossier.',impRien:'Rien à importer dans ce dossier pour l’instant.',impLectureErr:m=>`Lecture impossible : ${m}`,impDossier:'Choisir le dossier',impFichiers:'Choisir des fichiers',impAutre:'Choisir autre chose',impPasJson:'Aucun fichier .json dans ce que tu as choisi.',impIllisible:m=>`Le fichier n’est pas lisible : ${m}`,impPasListe:'Ce fichier ne contient ni « inspirations » ni « illustrations ».',impVide:'Le fichier ne contient rien à importer.',impGrpI:'Inspirations',impGrpL:'Images pour tes idées',impSurIdee:'Pour l’idée',impImgs:n=>n+(n>1?' images':' image'),impLiee:s=>'liée à '+s,impDoublon:'Déjà dans les inspirations',impIdeeIntrouvable:'Idée introuvable sur le mur',impSansImage:'Aucune image trouvée',impManque:s=>'Introuvable : '+s,impSansIdee:s=>'Idée non reconnue : '+s,impBouton:n=>n?`Importer (${n})`:'Importer',impEnCours:(k,n)=>`Import… ${k} sur ${n}`,impFini:(i,l,e)=>[i?(i>1?`${i} inspirations importées`:'1 inspiration importée'):'',l?(l>1?`${l} images ajoutées aux idées`:'1 image ajoutée à une idée'):''].filter(Boolean).join(', ')+'.'+(e?` ${e} image${e>1?'s':''} n’a pas pu être envoyée.`:''),expLisezMoi:'Ce dossier relie le Mur des idées (une app Claude) aux autres assistants, comme Codex.\n\nmur-des-idees.json : le mur, tenu à jour par l’app quand elle est ouverte. Lis-le, ne le modifie pas.\nimport/ : pour rendre quelque chose au mur, écris ici un fichier inspirations.json et un dossier images/. La forme attendue est dans « retour » de mur-des-idees.json. L’utilisateur l’importe depuis le mur (vue Inspirations, « Importer, exporter »), puis le dossier est renommé import-fait-….\n',titre:'Mur des idées',vueGrp:'Affichage',mur:'Mur',liste:'Liste',inspis:'Inspirations',inspisA:'Les inspirations du projet',iNouvelle:'Nouvelle inspiration',iNouvelleC:'Nouvelle',iTous:'Toutes',iT_jeu:'Jeu',iT_film:'Film, série',iT_perso:'Personnage',iT_histoire:'Histoire',iT_lieu:'Lieu',iT_art:'Art',iT_musique:'Musique',iT_autre:'Autre',iVideT:'Aucune inspiration pour l’instant',iVideP:'Garde ici ce qui inspire le projet : un jeu, un personnage, un fait historique, un lieu, un tableau… avec des images et ce que tu en retiens. Tu peux aussi le dire à Claude : « on s’inspire de… ».',iAucuneCorr:'Aucune inspiration ne correspond.',fA:'Fiche d’inspiration',fType:'Type d’inspiration',fFermer:'Fermer',fTitreP:'Son nom : une œuvre, un personnage, un lieu…',fImages:'Images',fAjoutImg:'Ajouter des images',fColler:'Tu peux aussi coller une image (Ctrl+V) ou en glisser une ici.',fRetirerImg:'Retirer l’image',fRetenu:'Ce qu’on en retient',fRetenuP:'Un principe, une ambiance, une mécanique : jamais une copie.',fIdees:'Les idées qu’elle inspire',fRelier:'Relier une idée…',fDelier:'Délier',fSource:'Source ou lien',fSourceP:'Facultatif : un lien, un livre, une date…',fSuppr:'Supprimer l’inspiration',iSupprimee:'Inspiration supprimée.',inspiPar:'Inspirée par',pInspiSel:'Relier une inspiration…',iAjouterBib:'+ Inspirations',iDansBib:'✓ Dans les inspirations',iAjoutee:'Ajoutée aux inspirations.',iEnvoi:'Envoi des images…',iSansNom:'Sans nom',chargement:'Chargement…',
  chercher:'Chercher…',filtrer:'Filtrer',filtrerN:n=>`Filtrer · ${n}`,
  tousFilsT:"Les fils ne s'affichent que pour l'idée survolée ou choisie ; ce bouton les montre tous",
  montrerFils:'Montrer tous les fils',cacherFils:'Cacher les fils',filsC:'Fils',liensC:'Liens',
@@ -824,7 +882,7 @@ Trouve les liens forts qui MANQUENT entre ces idées (même système, l'une dép
 Réponds seulement en JSON : {"liens":[{"a":"id","b":"id","raison":"3 à 8 mots en français"}]}`
 },
 en:{
- titre:'Idea board',vueGrp:'View',mur:'Board',liste:'List',inspis:'Inspirations',inspisA:'The project’s inspirations',iNouvelle:'New inspiration',iNouvelleC:'New',iTous:'All',iT_jeu:'Game',iT_film:'Film, series',iT_perso:'Character',iT_histoire:'History',iT_lieu:'Place',iT_art:'Art',iT_musique:'Music',iT_autre:'Other',iVideT:'No inspirations yet',iVideP:'Keep here what inspires the project: a game, a character, a historical event, a place, a painting… with pictures and what you take from it. You can also tell Claude: “we’re drawing on…”.',iAucuneCorr:'No inspiration matches.',fA:'Inspiration card',fType:'Kind of inspiration',fFermer:'Close',fTitreP:'Its name: a work, a character, a place…',fImages:'Pictures',fAjoutImg:'Add pictures',fColler:'You can also paste a picture (Ctrl+V) or drop one here.',fRetirerImg:'Remove the picture',fRetenu:'What we take from it',fRetenuP:'A principle, a mood, a mechanic: never a copy.',fIdees:'Ideas it inspires',fRelier:'Link an idea…',fDelier:'Unlink',fSource:'Source or link',fSourceP:'Optional: a link, a book, a date…',fSuppr:'Delete the inspiration',iSupprimee:'Inspiration deleted.',inspiPar:'Inspired by',pInspiSel:'Link an inspiration…',iAjouterBib:'+ Inspirations',iDansBib:'✓ In inspirations',iAjoutee:'Added to inspirations.',iEnvoi:'Uploading pictures…',iSansNom:'Untitled',chargement:'Loading…',
+ impBtn:'Import, export',impTitre:'Swap with another assistant',impIntro:'Codex or another assistant can’t open your board. Give it a file, and bring back here what it makes: inspirations, or pictures of your ideas.',expTitre:'Hand over the board',expAide:'The file holds your ideas, your project brief and your inspirations, without the pictures, and describes the shape expected back.',expSync:'Keep an up-to-date copy in the project folder',expEcrire:'Write it now',expTelech:'Download mur-des-idees.json',expCopier:'Copy the text',expSansDos:'The board doesn’t know the project folder: ask Claude to note it, and the board can write its copy there.',expEcrit:'Copy written in the project folder.',expSyncOk:'Copy written. It updates itself while the app is open.',expSyncOff:'The copy won’t be updated any more.',expSyncErr:m=>`Can’t write: ${m}`,expTelechOk:'File downloaded: put it in the project folder.',expPasTelech:'Downloads are blocked here: copy the text instead.',expCopie:'Copied: paste it into a mur-des-idees.json file in the project.',expPasCopie:'The browser refused to copy.',impSousTitre:'Bring back what it made',impAide:'A folder with an inspirations.json file and its pictures. Nothing is added until you confirm.',impLire:'Read what was prepared',impPret:'Something is waiting in this folder.',impRien:'Nothing to import in this folder yet.',impLectureErr:m=>`Can’t read it: ${m}`,impDossier:'Choose the folder',impFichiers:'Choose files',impAutre:'Choose something else',impPasJson:'No .json file in what you chose.',impIllisible:m=>`The file can’t be read: ${m}`,impPasListe:'This file has neither “inspirations” nor “illustrations”.',impVide:'The file has nothing to import.',impGrpI:'Inspirations',impGrpL:'Pictures for your ideas',impSurIdee:'For the idea',impImgs:n=>n+(n>1?' pictures':' picture'),impLiee:s=>'linked to '+s,impDoublon:'Already in inspirations',impIdeeIntrouvable:'Idea not found on the board',impSansImage:'No picture found',impManque:s=>'Not found: '+s,impSansIdee:s=>'Idea not recognised: '+s,impBouton:n=>n?`Import (${n})`:'Import',impEnCours:(k,n)=>`Importing… ${k} of ${n}`,impFini:(i,l,e)=>[i?(i>1?`${i} inspirations imported`:'1 inspiration imported'):'',l?(l>1?`${l} pictures added to ideas`:'1 picture added to an idea'):''].filter(Boolean).join(', ')+'.'+(e?` ${e} picture${e>1?'s':''} couldn’t be uploaded.`:''),expLisezMoi:'This folder connects the Idea board (a Claude app) with other assistants such as Codex.\n\nmur-des-idees.json: the board, kept up to date by the app while it is open. Read it, don’t edit it.\nimport/: to give something back to the board, write an inspirations.json file and an images/ folder here. The expected shape is under “retour” in mur-des-idees.json. The user imports it from the board (Inspirations view, “Import, export”), then the folder is renamed import-fait-….\n',titre:'Idea board',vueGrp:'View',mur:'Board',liste:'List',inspis:'Inspirations',inspisA:'The project’s inspirations',iNouvelle:'New inspiration',iNouvelleC:'New',iTous:'All',iT_jeu:'Game',iT_film:'Film, series',iT_perso:'Character',iT_histoire:'History',iT_lieu:'Place',iT_art:'Art',iT_musique:'Music',iT_autre:'Other',iVideT:'No inspirations yet',iVideP:'Keep here what inspires the project: a game, a character, a historical event, a place, a painting… with pictures and what you take from it. You can also tell Claude: “we’re drawing on…”.',iAucuneCorr:'No inspiration matches.',fA:'Inspiration card',fType:'Kind of inspiration',fFermer:'Close',fTitreP:'Its name: a work, a character, a place…',fImages:'Pictures',fAjoutImg:'Add pictures',fColler:'You can also paste a picture (Ctrl+V) or drop one here.',fRetirerImg:'Remove the picture',fRetenu:'What we take from it',fRetenuP:'A principle, a mood, a mechanic: never a copy.',fIdees:'Ideas it inspires',fRelier:'Link an idea…',fDelier:'Unlink',fSource:'Source or link',fSourceP:'Optional: a link, a book, a date…',fSuppr:'Delete the inspiration',iSupprimee:'Inspiration deleted.',inspiPar:'Inspired by',pInspiSel:'Link an inspiration…',iAjouterBib:'+ Inspirations',iDansBib:'✓ In inspirations',iAjoutee:'Added to inspirations.',iEnvoi:'Uploading pictures…',iSansNom:'Untitled',chargement:'Loading…',
  chercher:'Search…',filtrer:'Filter',filtrerN:n=>`Filter · ${n}`,
  tousFilsT:'Threads only show for the idea you hover or pick; this button shows them all',
  montrerFils:'Show all threads',cacherFils:'Hide threads',filsC:'Threads',liensC:'Links',
@@ -1299,7 +1357,7 @@ function cadrerFocus(){
 function carteSous(x,y){const el=document.elementFromPoint(x,y);const c=el&&el.closest('.carte');return c&&N.get(c.dataset.id)}
 let tmp=null,cible=null;
 mur.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#zoom,#pop,#mode,#panneau,#vide,#filtres,#liste,#inspis,#iFiche,#visionneuse'))return;
+  if(e.target.closest('#zoom,#pop,#mode,#panneau,#vide,#filtres,#liste,#inspis,#iFiche,#iImport,#visionneuse'))return;
   fermerFiltres();
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   try{mur.setPointerCapture(e.pointerId)}catch(err){}
@@ -1356,7 +1414,7 @@ function relacher(e){
 }
 mur.addEventListener('pointerup',relacher);
 mur.addEventListener('pointercancel',relacher);
-mur.addEventListener('wheel',e=>{if(e.target.closest('#panneau,#pop,#filtres,#liste,#inspis,#iFiche,#visionneuse'))return;e.preventDefault();zoomer(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX,e.clientY)},{passive:false});
+mur.addEventListener('wheel',e=>{if(e.target.closest('#panneau,#pop,#filtres,#liste,#inspis,#iFiche,#iImport,#visionneuse'))return;e.preventDefault();zoomer(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX,e.clientY)},{passive:false});
 svg.addEventListener('pointerover',e=>{const h=e.target.closest('.hit');if(h){survolFil=h.dataset.fil;dessinerFils()}});
 svg.addEventListener('pointerout',e=>{if(e.target.closest('.hit')){survolFil=null;dessinerFils()}});
 cartes.addEventListener('pointerover',e=>{const c=e.target.closest('.carte');if(c&&e.pointerType==='mouse'&&survolCarte!==c.dataset.id){survolCarte=c.dataset.id;dessinerFils()}});
@@ -1777,6 +1835,7 @@ document.addEventListener('keydown',e=>{
   const champ=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if(!acc.hidden){if(e.key==='Escape'){if(!$('#aEtape2').hidden)etape(1);else if(aMode!=='accueil')fermerAccueil()}return}
   if(vis){if(e.key==='Escape')fermerVision();else if(e.key==='ArrowLeft')$('#vPrec').click();else if(e.key==='ArrowRight')$('#vSuiv').click();else if(e.key==='+'||e.key==='=')vZoomer(1.4);else if(e.key==='-')vZoomer(1/1.4);else if(e.key==='0')vAjuster();return}
+  if(!$('#iImport').hidden){if(e.key==='Escape')fermerImport();return}
   if(!$('#iFiche').hidden){if(e.key==='Escape')fermerFiche();return}
   if(e.key==='Escape'){if(!boiteF.hidden)fermerFiltres();else if(lienDepuis)finLien();else if(popFil)fermerPop();else if(sel)deselect()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!champ){e.preventDefault();annuler()}
@@ -2088,6 +2147,283 @@ $('#iFiche').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipb
 $('#iFiche').addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 $('#iFiche').addEventListener('drop',e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length){e.preventDefault();ajouterImgsFiche(fs)}});
 $('#iNouvelle').onclick=()=>ouvrirFiche(uid('i'),iFiltre?{type:iFiltre}:null);
+/* ---------- échanger avec un autre assistant (Codex…) ----------
+   Export : mur-des-idees.json (idées, fiche, inspirations, et la forme attendue au retour).
+   Import : un dossier avec inspirations.json et ses images :
+   {"format":"idea-board-import","version":1,
+    "inspirations":[{"titre","type","retenu","source","images":["images/a.jpg"|"data:image/…"],"idees":["id ou titre d'une idée"]}],
+    "illustrations":[{"idee":"id ou titre","note":"…","images":[…]}]}
+   Les noms anglais (title, kind, takeaway, ideas, idea, imgs) sont acceptés aussi. */
+var imp=null;
+const nomFichier=f=>(f._chemin||f.webkitRelativePath||f.name||'').replace(/\\/g,'/');
+const sansPonct=s=>norm(String(s||'')).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function trouverIdee(s){
+  s=String(s||'').trim();if(!s)return '';if(S.idees.has(s))return s;
+  const q=sansPonct(s);if(!q)return '';
+  const L=[...S.idees].map(([k,d])=>[k,sansPonct(nomDe(d))]);
+  const ex=L.find(([,n])=>n===q);if(ex)return ex[0];
+  if(q.length<4)return '';
+  const pr=L.filter(([,n])=>n.includes(q)||(n.length>=4&&q.includes(n)));
+  return pr.length===1?pr[0][0]:'';
+}
+function dataVersBlob(u){
+  const m=/^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(u);if(!m)return null;
+  try{const b=atob(m[2].replace(/\s+/g,'')),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m[1]})}catch(e){return null}
+}
+function trouverImage(ref,fichiers){
+  ref=String(ref||'').trim();if(!ref)return null;
+  if(ref.startsWith('data:image/'))return dataVersBlob(ref);
+  const r=ref.replace(/\\/g,'/').replace(/^\.\//,'').toLowerCase(),base=r.split('/').pop();
+  const im=fichiers.filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif|avif)$/i.test(f.name));
+  return im.find(f=>{const n=nomFichier(f).toLowerCase();return n===r||n.endsWith('/'+r)})||im.find(f=>nomFichier(f).toLowerCase().split('/').pop()===base)||null;
+}
+async function lireEntrees(items){
+  const out=[];
+  const lire=(en,ch)=>new Promise(res=>{
+    if(en.isFile)en.file(f=>{f._chemin=ch+f.name;out.push(f);res()},()=>res());
+    else if(en.isDirectory){const r=en.createReader(),tous=[];const suite=()=>r.readEntries(async L=>{if(!L.length){for(const x of tous)await lire(x,ch+en.name+'/');res()}else{tous.push(...L);suite()}},()=>res());suite()}
+    else res();
+  });
+  for(const en of items)if(en)await lire(en,'');
+  return out;
+}
+/* L'export */
+function exportMur(){
+  const ins=[...S.inspis.values()].sort((a,b)=>(a.cree||0)-(b.cree||0));
+  const fiche={};if(FICHE&&typeof FICHE==='object')for(const k of ['vision','pour','piliers','contraintes','gouts','refus','inspirations'])if(FICHE[k]!=null)fiche[k]=FICHE[k];
+  return {
+    format:'idea-board-export',version:1,exporte:new Date().toISOString(),
+    projet:(REG&&REG.projet)||'',langue:LANG,genre:genreDe(REG),
+    fiche,
+    idees:[...S.idees].sort((a,b)=>(a[1].cree||0)-(b[1].cree||0)).map(([id,d])=>({id,titre:nomDe(d),texte:String(d.texte||'').slice(0,3000),theme:d.theme||'',etat:d.etat||'idee'})),
+    inspirations:ins.map(d=>({titre:nomI(d),type:typeI(d),retenu:d.retenu||'',source:d.source||'',idees:ideesI(d)})),
+    retour:{
+      fichier:'inspirations.json, à côté d’un dossier images/ ; l’utilisateur le ramène avec le bouton « Importer, exporter » de la vue Inspirations',
+      file:'inspirations.json next to an images/ folder; the user brings it back with the « Import, export » button in the Inspirations view',
+      forme:{format:'idea-board-import',version:1,
+        inspirations:[{titre:'…',type:TYPES_I.join('|'),retenu:'what the project takes from it, 1-2 sentences, never a copy',source:'author, year, picture credit',images:['images/xxx.jpg'],idees:['idea id from this file']}],
+        illustrations:[{idee:'idea id from this file',note:'what the picture shows and how it was made',images:['images/yyy.png']}]}
+    }
+  };
+}
+function texteExport(){return JSON.stringify(exportMur(),null,2)}
+$('#mTelech').onclick=()=>{
+  try{
+    const u=URL.createObjectURL(new Blob([texteExport()],{type:'application/json'}));
+    const a=Object.assign(document.createElement('a'),{href:u,download:'mur-des-idees.json'});document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);$('#mExpMsg').textContent=t('expTelechOk');
+  }catch(e){$('#mExpMsg').textContent=t('expPasTelech')}
+};
+$('#mCopier').onclick=()=>{
+  const ok=m=>{$('#mExpMsg').textContent=m};
+  (navigator.clipboard?navigator.clipboard.writeText(texteExport()).then(()=>ok(t('expCopie')),()=>ok(t('expPasCopie'))):Promise.resolve(ok(t('expPasCopie'))));
+};
+/* L'import */
+function ouvrirImport(){imp={L:[],msg:''};$('#mExpMsg').textContent='';$('#iImport').hidden=false;majZoneDesk();dessinerImport();$('#mFermer').focus()}
+function viderVues(){if(imp)for(const e of imp.L)for(const u of e.vues||[])URL.revokeObjectURL(u)}
+function fermerImport(){if(!imp||imp.enCours)return;viderVues();imp=null;$('#iImport').hidden=true}
+async function chargerImport(fichiers){
+  if(!imp||imp.enCours)return;fichiers=[...fichiers];viderVues();
+  const js=fichiers.filter(f=>/\.json$/i.test(f.name)&&!/^mur-des-idees/i.test(f.name));
+  const json=js.find(f=>/^inspirations\.json$/i.test(f.name))||js[0];
+  imp.msg='';imp.L=[];
+  if(!json){imp.msg=t('impPasJson');dessinerImport();return}
+  let o;
+  try{o=JSON.parse(await json.text())}catch(e){imp.msg=t('impIllisible',e.message);dessinerImport();return}
+  const LI=Array.isArray(o)?o:Array.isArray(o&&o.inspirations)?o.inspirations:[];
+  const LL=o&&Array.isArray(o.illustrations)?o.illustrations:[];
+  if(!LI.length&&!LL.length){imp.msg=t('impPasListe');dessinerImport();return}
+  const deja=new Set([...S.inspis.values()].map(d=>sansPonct(d.titre)));
+  const images=x=>{
+    const refs=[].concat(x.images||x.imgs||[]).map(r=>typeof r==='string'?r:(r&&(r.path||r.file||r.src))||'').filter(Boolean).slice(0,12);
+    const imgs=[],manque=[];for(const r of refs){const b=trouverImage(r,fichiers);if(b)imgs.push(b);else manque.push(r.startsWith('data:')?'data:…':r.split(/[\\/]/).pop())}
+    return {imgs,manque};
+  };
+  const alias={game:'jeu',movie:'film',series:'film',character:'perso',history:'histoire',place:'lieu',music:'musique',other:'autre'};
+  for(const x of LI.slice(0,60)){
+    if(!x||typeof x!=='object')continue;
+    const titre=String(x.titre||x.title||x.name||'').trim().slice(0,80),retenu=String(x.retenu||x.takeaway||x.keep||'').trim().slice(0,600);
+    if(!titre&&!retenu)continue;
+    const ty=String(x.type||x.kind||'').toLowerCase(),type=TYPES_I.includes(ty)?ty:(alias[ty]||'autre');
+    const {imgs,manque}=images(x);
+    const idees=[],sansIdee=[];for(const s of [].concat(x.idees||x.ideas||[]).map(String)){const k=trouverIdee(s);if(k){if(!idees.includes(k))idees.push(k)}else sansIdee.push(s)}
+    const doublon=deja.has(sansPonct(titre));
+    imp.L.push({k:'inspi',titre,type,retenu,source:String(x.source||'').trim().slice(0,300),imgs,manque,idees,sansIdee,doublon,ok:!doublon,vues:imgs.slice(0,1).map(b=>URL.createObjectURL(b))});
+  }
+  for(const x of LL.slice(0,60)){
+    if(!x||typeof x!=='object')continue;
+    const ref=String(x.idee||x.idea||x.id||''),idee=trouverIdee(ref),note=String(x.note||x.caption||'').trim().slice(0,600);
+    const {imgs,manque}=images(x);
+    if(!imgs.length&&!note)continue;
+    imp.L.push({k:'illu',idee,ref,note,imgs,manque,ok:!!idee&&!!imgs.length,bloque:!idee||!imgs.length,vues:imgs.slice(0,1).map(b=>URL.createObjectURL(b))});
+  }
+  if(!imp.L.length)imp.msg=t('impVide');
+  dessinerImport();
+}
+function dessinerImport(){
+  if(!imp)return;
+  const box=$('#mListe');box.textContent='';
+  $('#mMsg').textContent=imp.msg||'';$('#mMsg').hidden=!imp.msg;
+  $('#mChoix').hidden=!!imp.L.length;
+  let titreFait={};
+  for(const e of imp.L){
+    if(!titreFait[e.k]){titreFait[e.k]=1;box.append(Object.assign(document.createElement('h4'),{textContent:t(e.k==='inspi'?'impGrpI':'impGrpL')}))}
+    const r=document.createElement('label');r.className='mL'+(e.bloque?' bloque':'');
+    const di=e.k==='illu'&&e.idee?S.idees.get(e.idee):null;
+    r.style.setProperty('--c',e.k==='inspi'?COUL_I[e.type]:couleur(di&&di.theme));
+    const c=Object.assign(document.createElement('input'),{type:'checkbox',checked:e.ok,disabled:!!imp.enCours||!!e.bloque});c.onchange=()=>{e.ok=c.checked;majBoutonImport()};
+    const v=document.createElement('span');v.className='mV';
+    const nom=e.k==='inspi'?(e.titre||t('iSansNom')):(di?nomDe(di):e.ref);
+    if(e.vues.length)v.append(Object.assign(document.createElement('img'),{src:e.vues[0],alt:''}));else v.textContent=(nom.match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase();
+    const d=document.createElement('span');d.className='mD';
+    d.append(Object.assign(document.createElement('span'),{className:'itype',textContent:e.k==='inspi'?t('iT_'+e.type):t('impSurIdee')}),Object.assign(document.createElement('b'),{textContent:nom}));
+    const txt=e.k==='inspi'?e.retenu:e.note;if(txt)d.append(Object.assign(document.createElement('span'),{className:'ret',textContent:txt}));
+    const info=[],al=[];
+    if(e.imgs.length)info.push(t('impImgs',e.imgs.length));
+    if(e.k==='inspi'&&e.idees.length)info.push(t('impLiee',e.idees.map(k=>nomDe(S.idees.get(k))).join(', ')));
+    if(e.doublon)al.push(t('impDoublon'));
+    if(e.k==='illu'&&!e.idee)al.push(t('impIdeeIntrouvable'));
+    if(e.k==='illu'&&e.idee&&!e.imgs.length)al.push(t('impSansImage'));
+    if(e.manque.length)al.push(t('impManque',e.manque.join(', ')));
+    if(e.sansIdee&&e.sansIdee.length)al.push(t('impSansIdee',e.sansIdee.join(', ')));
+    if(info.length)d.append(Object.assign(document.createElement('small'),{textContent:info.join(' · ')}));
+    if(al.length)d.append(Object.assign(document.createElement('small'),{className:'mAl',textContent:al.join(' · ')}));
+    r.append(c,v,d);box.append(r);
+  }
+  $('#mAutre').hidden=!imp.L.length||!!imp.enCours;$('#mSources').hidden=!!imp.L.length;
+  majBoutonImport();
+}
+function majBoutonImport(){
+  const n=imp?imp.L.filter(e=>e.ok).length:0,b=$('#mOk');
+  b.hidden=!imp||!imp.L.length;b.disabled=!n||!!(imp&&imp.enCours);
+  if(!(imp&&imp.enCours))b.textContent=t('impBouton',n);
+}
+async function envoyerImgs(L,err){
+  const out=[];
+  for(const b of L){
+    try{
+      if(assets){const r=await assets.upload(await reduire(b,1920,.86));out.push({id:r.id,url:r.url})}
+      else if(mode==='local')out.push({src:await lireDataURL(await reduire(b,900,.8))});
+    }catch(e){err.n++}
+  }
+  return out;
+}
+async function lancerImport(){
+  if(!imp||imp.enCours)return;
+  const L=imp.L.filter(e=>e.ok);if(!L.length)return;
+  imp.enCours=true;dessinerImport();
+  const crees=[],avant=new Map(),err={n:0};let k=0,nI=0,nL=0;const base=Date.now();
+  try{
+    for(const e of L){
+      k++;$('#mOk').textContent=t('impEnCours',k,L.length);
+      const imgs=await envoyerImgs(e.imgs,err);
+      if(e.k==='inspi'){
+        const id=uid('i');ecrire('inspis',id,{titre:e.titre,type:e.type,retenu:e.retenu,source:e.source,imgs,idees:e.idees,cree:base+k});crees.push(id);nI++;
+      }else{
+        const dd=S.idees.get(e.idee);if(!dd||!imgs.length)continue;
+        if(!avant.has(e.idee))avant.set(e.idee,dd);
+        const en={t:base+k,note:e.note||''};en.imgs=imgs;
+        const m={...dd,journal:[...journalDe(dd),en]};delete m.suivi;
+        ecrire('idees',e.idee,m);majCarte(e.idee);nL++;
+      }
+    }
+  }finally{imp.enCours=false}
+  const ranger=imp.depuisDossier;
+  apresInspis();fermerImport();if(ranger)rangerImport();
+  if(nI){iFiltre='';majInspis()}
+  if(sel&&avant.has(sel)&&!$('#panneau').hidden)remplirPanneau(true);
+  etat(t('impFini',nI,nL,err.n),[t('annuler'),()=>{for(const id of crees)ecrire('inspis',id,null);for(const [id,d] of avant){ecrire('idees',id,d);majCarte(id)}apresInspis();if(sel&&avant.has(sel))remplirPanneau(true)}]);
+}
+// Les deux fenêtres vont au bout de la page : dans le mur, elles passaient sous les barres du haut et du bas.
+document.body.append($('#iFiche'),$('#iImport'));
+$('#iImporter').onclick=ouvrirImport;
+$('#mFermer').onclick=$('#mAnnuler').onclick=fermerImport;
+$('#mAutre').onclick=()=>{if(!imp||imp.enCours)return;viderVues();imp.L=[];imp.msg='';dessinerImport()};
+$('#mOk').onclick=lancerImport;
+$('#mDos').onchange=e=>{if(imp)imp.depuisDossier=false;chargerImport(e.target.files);e.target.value=''};
+$('#mFic').onchange=e=>{if(imp)imp.depuisDossier=false;chargerImport(e.target.files);e.target.value=''};
+$('#iImport').addEventListener('pointerdown',e=>{if(e.target.id==='iImport')fermerImport()});
+$('#iImport').addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();$('.mBoite').classList.add('survol')}});
+$('#iImport').addEventListener('dragleave',e=>{if(!e.relatedTarget||!$('#iImport').contains(e.relatedTarget))$('.mBoite').classList.remove('survol')});
+$('#iImport').addEventListener('drop',async e=>{
+  e.preventDefault();$('.mBoite').classList.remove('survol');if(!imp||imp.enCours)return;
+  const it=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  imp.depuisDossier=false;chargerImport(it.length?await lireEntrees(it):[...e.dataTransfer.files]);
+});
+/* Dans l'app installée (accès complet), le mur et Codex se retrouvent dans un dossier du projet :
+   <dossier>/.mur-des-idees/mur-des-idees.json  (le mur, tenu à jour)
+   <dossier>/.mur-des-idees/import/              (ce que Codex prépare : inspirations.json + images/) */
+const CLE_SYNC='mur-idees-sync-fichier';
+const fsDesk=()=>DESK&&DESK.fs?DESK.fs:null;
+const joindre=(a,b)=>a.replace(/[\\/]+$/,'')+(a.includes('\\')?'\\':'/')+b;
+function dossierEchange(){const d=REG&&typeof REG.dossier==='string'?REG.dossier.trim():'';return d?joindre(d,'.mur-des-idees'):''}
+let dernierEcrit='',tSync=0,importPret=false;
+async function ecrireMurFichier(){
+  const fs=fsDesk(),dos=dossierEchange();if(!fs||!dos)return false;
+  const o=exportMur();delete o.exporte;const s=JSON.stringify(o,null,2);
+  if(s===dernierEcrit)return true;
+  await fs.mkdir(dos,{recursive:true});
+  await fs.writeFile(joindre(dos,'mur-des-idees.json'),JSON.stringify({...exportMur()},null,2),'utf8');
+  if(!(await fs.exists(joindre(dos,'LISEZMOI.txt'))))await fs.writeFile(joindre(dos,'LISEZMOI.txt'),t('expLisezMoi'),'utf8');
+  dernierEcrit=s;return true;
+}
+async function chercherImport(){
+  const fs=fsDesk(),dos=dossierEchange();let p=false;
+  if(fs&&dos){try{p=await fs.exists(joindre(joindre(dos,'import'),'inspirations.json'))}catch(e){p=false}}
+  if(p!==importPret){importPret=p;$('#iImporter').classList.toggle('pret',p)}
+  return p;
+}
+async function tourSync(){
+  if(localStorage.getItem(CLE_SYNC)!=='1'||!fsDesk()||!dossierEchange())return;
+  try{if(await DESK.permissions.state('full-access')!=='granted')return}catch(e){return}
+  try{await ecrireMurFichier();await chercherImport()}catch(e){}
+}
+async function lireDossier(fs,racine,rel){
+  const sep=racine.includes('\\')?'\\':'/',out=[];
+  for(const en of await fs.readdir(rel?joindre(racine,rel.split('/').join(sep)):racine)){
+    const r=rel?rel+'/'+en.name:en.name;
+    if(en.isDirectory)out.push(...await lireDossier(fs,racine,r));
+    else if(en.isFile&&/\.(json|png|jpe?g|webp|gif|avif)$/i.test(en.name)){
+      const ext=en.name.split('.').pop().toLowerCase(),type=ext==='json'?'application/json':'image/'+(ext==='jpg'?'jpeg':ext);
+      const f=new File([await fs.readFile(joindre(racine,r.split('/').join(sep)))],en.name,{type});f._chemin=r;out.push(f);
+    }
+  }
+  return out;
+}
+function majZoneDesk(){
+  const fs=fsDesk(),dos=dossierEchange(),ok=!!(fs&&dos);
+  $('#mDesk').hidden=!ok;$('#mWeb').hidden=ok;$('#mDeskImp').hidden=!ok;
+  $('#mSansDos').hidden=!(fs&&!dos);
+  if(!ok)return;
+  $('#mChemin').textContent=joindre(dos,'mur-des-idees.json');
+  $('#mSync').checked=localStorage.getItem(CLE_SYNC)==='1';
+  $('#mCheminImp').textContent=joindre(dos,'import');
+  chercherImport().then(p=>{$('#mLireImp').disabled=!p;$('#mEtatImp').textContent=t(p?'impPret':'impRien')});
+}
+$('#mSync').onchange=async e=>{
+  if(e.target.checked){
+    try{dernierEcrit='';await ecrireMurFichier();localStorage.setItem(CLE_SYNC,'1');$('#mExpMsg').textContent=t('expSyncOk')}
+    catch(err){e.target.checked=false;$('#mExpMsg').textContent=t('expSyncErr',String(err&&err.message||err).slice(0,140))}
+  }else{localStorage.removeItem(CLE_SYNC);$('#mExpMsg').textContent=t('expSyncOff')}
+};
+$('#mEcrire').onclick=async()=>{
+  try{dernierEcrit='';await ecrireMurFichier();$('#mExpMsg').textContent=t('expEcrit')}
+  catch(err){$('#mExpMsg').textContent=t('expSyncErr',String(err&&err.message||err).slice(0,140))}
+};
+$('#mLireImp').onclick=async()=>{
+  const fs=fsDesk(),dos=dossierEchange();if(!fs||!dos||!imp)return;
+  try{const L=await lireDossier(fs,joindre(dos,'import'),'');imp.depuisDossier=true;await chargerImport(L)}
+  catch(err){imp.msg=t('impLectureErr',String(err&&err.message||err).slice(0,140));dessinerImport()}
+};
+/* Après un import lu dans le dossier, on le range à côté (import-fait-AAAAMMJJ-HHMMSS) pour ne pas le relire. */
+async function rangerImport(){
+  const fs=fsDesk(),dos=dossierEchange();if(!fs||!dos)return;
+  const d=new Date(),z=n=>String(n).padStart(2,'0');
+  const nom='import-fait-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());
+  try{await fs.rename(joindre(dos,'import'),joindre(dos,nom))}catch(e){}
+  chercherImport();
+}
+setInterval(tourSync,15000);
 /* Sur l'idée : « Inspirée par », et sur sa carte, les vignettes. */
 function remplirInspisPanneau(){
   const box=$('#pInspis');box.textContent='';if(!sel)return;

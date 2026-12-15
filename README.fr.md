@@ -23,6 +23,14 @@ Dans Claude Code :
 
 Puis dis-lui : **« Fais-moi un mur des idées pour mon projet »**. Claude crée ton mur et te donne le lien. C'est tout.
 
+**Avec Codex aussi.** Codex ne peut pas ouvrir le mur, mais il peut travailler avec lui par des fichiers. Dans Codex :
+
+```
+codex plugin marketplace add Marmulk/idea-board-for-claude
+```
+
+Puis installe **Idea board** dans la liste des plugins, et demande à Codex *« une planche d'inspiration pour mon idée »* ou de *« dessiner les idées de mon mur »*. Le mur donne un fichier à Codex (« Importer, exporter » dans la vue Inspirations) et importe en un clic ce que Codex a préparé.
+
 <sub>Le mur parle français et anglais, il suit ta langue. Il faut Claude Code connecté à claude.ai, par exemple l'onglet Code de l'application Claude.</sub>
 
 ---
@@ -56,6 +64,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 
   ![La vue liste](docs/list_fr.png)
 - **Les inspirations** : une troisième vue, une planche d'images de ce qui inspire le projet (jeux, personnages, histoire, lieux, art, musique), chacune avec ce qu'on en retient et reliée aux idées qu'elle a inspirées. Chaque idée affiche « Inspirée par ». Donne une idée à Claude et demande-lui une planche d'inspiration : il cherche lui-même les œuvres du genre et d'autres sources, choisit ce qu'on en retient et remplit la planche avec des images.
+- **Codex et les autres assistants** : le mur s'exporte dans un fichier et importe un dossier en retour : des inspirations, ou des images pour tes idées (Codex peut les dessiner). Installé comme application, il garde le fichier à jour dans le dossier du projet et repère ce que Codex y a laissé.
 - **Une fiche du projet** : ta vision, tes piliers, tes contraintes, tes goûts et tes « non » fermes. Claude la lit avant de travailler sur tes idées.
 - **Une méthode** que Claude suit pour transformer une dictée en vrac en cartes propres, classer les idées (impact, effort, envie), noter les décisions, dire où en est le projet, et faire des séances de brainstorming.
 - **Une boîte à outils** d'environ 250 outils pour les jeux, l'écriture, les applis, la vidéo, la musique et le dessin. Avec ton accord, Claude regarde ton ordinateur, tes logiciels et tes abonnements, et recommande ce qui te convient. Il vérifie les prix en direct, et cherche les nouveautés une fois par mois.
@@ -71,7 +80,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 
 - **Un rappel** (hook) : à chaque message, un `echo` d'un court texte qui rappelle à Claude de regarder le mur. Il ne lit rien, n'écrit rien et ne contacte aucun serveur. Il marche sous macOS, Linux et Windows.
 - **La skill** n'utilise que les outils d'artifacts claude.ai de Claude, sur ton compte, pour publier ton mur, lire et écrire sa base de données, et déposer les captures du journal. Elle ne télécharge rien et n'installe aucun paquet.
-- **La page** (`board/index.html`) est du HTML, CSS et JavaScript lisible, sans script, police ni traceur externe. Installée comme application de bureau, elle ne peut lancer des programmes que si tu l'y autorises, et seulement pour ses deux boutons de lancement.
+- **La page** (`board/index.html`) est du HTML, CSS et JavaScript lisible, sans script, police ni traceur externe. Installée comme application de bureau, elle ne peut lancer des programmes que si tu l'y autorises, et seulement pour ses deux boutons de lancement. Avec la même autorisation, et seulement si tu coches « Garder une copie à jour », elle écrit `.mur-des-idees/` dans le dossier du projet et lit ce qu'un autre assistant y a préparé.
 - **Tes données** : le mur est privé. Toi seul le vois, sauf si tu le partages depuis claude.ai ; ceux avec qui tu le partages peuvent le lire mais pas le modifier. Tes idées vivent dans la base de données de ta page, sur ton compte.
 
 Tu peux aussi installer depuis un terminal : `claude plugin marketplace add Marmulk/idea-board-for-claude`, puis `claude plugin install idea-board@idea-board`.

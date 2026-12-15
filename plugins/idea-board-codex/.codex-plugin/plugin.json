@@ -1,0 +1,29 @@
+{
+  "name": "idea-board-codex",
+  "version": "1.0.0",
+  "description": "Work with the Idea board (Mur des idées), a Claude app, from Codex: read the board from its exported file, build an illustrated inspiration board for an idea, or draw the board's ideas, and hand the result back for the user to import.",
+  "author": { "name": "Marmulk" },
+  "homepage": "https://github.com/Marmulk/idea-board-for-claude",
+  "repository": "https://github.com/Marmulk/idea-board-for-claude",
+  "license": "MIT",
+  "keywords": ["ideas", "idea board", "mur des idées", "inspiration", "mood board", "concept art", "game dev"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Idea board",
+    "shortDescription": "Inspirations and concept art for your Idea board",
+    "longDescription": "The Idea board is a Claude app where ideas sit in themed zones. Codex can't open it, so the board hands over a file and takes back a folder: this plugin teaches Codex to read that file, research an inspiration board with pictures, or draw the board's ideas, and to prepare the folder the user imports in one click.",
+    "developerName": "Marmulk",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/Marmulk/idea-board-for-claude",
+    "supportURL": "https://github.com/Marmulk/idea-board-for-claude/issues",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "Make an inspiration board for my game idea",
+      "Draw the ideas on my idea board that have no picture yet",
+      "Find games like my idea and what to take from each"
+    ],
+    "screenshots": []
+  }
+}

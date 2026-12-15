@@ -1,0 +1,12 @@
+{
+  "name": "idea-board",
+  "interface": { "displayName": "Idea board" },
+  "plugins": [
+    {
+      "name": "idea-board-codex",
+      "source": { "source": "local", "path": "./plugins/idea-board-codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
