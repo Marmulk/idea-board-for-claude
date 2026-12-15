@@ -1,6 +1,6 @@
 ---
 name: idea-board
-description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks which tools or software to use to make an idea real, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
+description: Idea board ("Mur des idées") kept as a private claude.ai artifact: ideas filed in themed zones, tied by threads, with a work log and screenshots on each idea. Use it when the user wants a place to jot or dictate ideas for a project, asks about "my ideas" / "mon mur", says to set an idea aside for later, asks to develop, rank or brainstorm ideas, asks which tools or software to use to make an idea real, asks you to gather inspirations or build an inspiration board for an idea, asks where the project stands, or when you start, advance or finish work on their project and the board may hold related ideas. Creates the board on first use, in French or English.
 ---
 
 # Idea board / Mur des idées
@@ -51,10 +51,10 @@ Collection `inspis` (the « Inspirations » view): what inspires the project, wi
 - `type`: `jeu` (game), `film` (film or series), `perso` (character), `histoire` (history, folklore, a real event), `lieu` (place), `art`, `musique`, `autre`.
 - `retenu`: one or two sentences on what the project takes from it: a principle, a mood, a mechanic, never a copy.
 - `idees`: the cards it inspired. The link lives here only; each card shows « Inspirée par » from it, and the page adds them to the hand-off message.
-- `imgs`: upload with `upload_asset`, like journal screenshots (at most 1920 px, JPEG). Use pictures the user gives, ones you made, or freely licensed ones (Wikimedia Commons, public domain) with the credit in `source`. Never pass a copyrighted image off as free; for a game or film, prefer the user's own screenshot or describe it in `retenu`.
+- `imgs`: upload with `upload_asset`, like journal screenshots (at most 1920 px, JPEG). Use pictures the user gives, ones you made, freely licensed ones (Wikimedia Commons, public domain) or official promotional material such as a game's store screenshots, with the origin and credit in `source`. The board is private reference material: never pass a copyrighted picture off as free, and never reuse it anywhere public.
 - New ids: `i` + a short random string.
 
-When the user says the project draws on something (« on s'inspire de… », « like in… », a character, a period, a painting), add or update an inspiration, link it to the matching cards, and say so in one line. Before developing an idea, read the inspirations linked to it.
+When the user says the project draws on something (« on s'inspire de… », « like in… », a character, a period, a painting), add or update an inspiration, link it to the matching cards, and say so in one line. Before developing an idea, read the inspirations linked to it. When they ask you to research inspirations for an idea yourself, follow references/inspiration-board.md.
 
 Document `reglages/mur`: `{projet, langue: "fr"|"en", type: "jeu"|"ecriture"|"produit"|"libre", themes: [...], fait, couleurs?: {theme: "#hex"}, dossier?}`. `dossier` is the absolute path of the project's folder on the user's computer. The page uses it to hand a developed idea to a new conversation. Inside claude.ai the page is sandboxed and can only copy the message. Installed as a desktop app (capability `desktop`, permission `full-access`), it shows two buttons:
 - « Discussion dans l'app » opens `claude://code/new?q=…&folder=…`. The app asks to confirm the folder, and the message waits for Enter.
@@ -94,6 +94,7 @@ The board is more than storage: you are the user's partner for their ideas. Befo
 | settles a choice, rejects an idea, or reopens a settled one | references/decisions.md |
 | asks where the project stands, or comes back after a break | references/review.md |
 | wants new ideas or a brainstorm | references/brainstorm.md |
+| asks you to gather inspirations or references for an idea, or to make an inspiration board | references/inspiration-board.md |
 | states a lasting preference or a firm « no » | references/project-brief.md |
 | asks which tools, software or services to use, how to make an idea real, what a tool costs, or what's new in tools | references/toolkit.md (with its catalogues in references/toolkit/) |
 | changed computer or subscriptions, or the brief has no `atelier` when you need it | references/setup-scan.md |

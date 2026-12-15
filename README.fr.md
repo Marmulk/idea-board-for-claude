@@ -55,7 +55,7 @@ Pendant qu'il travaille sur ton projet, Claude fait avancer les cartes et note s
 - **Une vue liste**, groupée et triée, avec des filtres par état et par thème.
 
   ![La vue liste](docs/list_fr.png)
-- **Les inspirations** : une troisième vue, une planche d'images de ce qui inspire le projet (jeux, personnages, histoire, lieux, art, musique), chacune avec ce qu'on en retient et reliée aux idées qu'elle a inspirées. Chaque idée affiche « Inspirée par ».
+- **Les inspirations** : une troisième vue, une planche d'images de ce qui inspire le projet (jeux, personnages, histoire, lieux, art, musique), chacune avec ce qu'on en retient et reliée aux idées qu'elle a inspirées. Chaque idée affiche « Inspirée par ». Donne une idée à Claude et demande-lui une planche d'inspiration : il cherche lui-même les œuvres du genre et d'autres sources, choisit ce qu'on en retient et remplit la planche avec des images.
 - **Une fiche du projet** : ta vision, tes piliers, tes contraintes, tes goûts et tes « non » fermes. Claude la lit avant de travailler sur tes idées.
 - **Une méthode** que Claude suit pour transformer une dictée en vrac en cartes propres, classer les idées (impact, effort, envie), noter les décisions, dire où en est le projet, et faire des séances de brainstorming.
 - **Une boîte à outils** d'environ 250 outils pour les jeux, l'écriture, les applis, la vidéo, la musique et le dessin. Avec ton accord, Claude regarde ton ordinateur, tes logiciels et tes abonnements, et recommande ce qui te convient. Il vérifie les prix en direct, et cherche les nouveautés une fois par mois.
