@@ -62,6 +62,7 @@ The board writes `mur-des-idees.json` itself when it runs as an installed deskto
 - `inspirations` become cards in the board's Inspirations view. `illustrations` are added to an idea's work log, with the pictures.
 - Use idea **ids** from `mur-des-idees.json` in `idees` and `idee`. Titles also work, but an ambiguous title is dropped.
 - `images` are paths relative to `import/`. PNG, JPEG or WebP; up to 12 per entry; the board shrinks them to 1920 px.
+- Write the file as UTF-8 without a BOM (on Windows, PowerShell's `Set-Content` adds one; the board tolerates it, other readers may not).
 - Either list may be left out. At most 60 entries per import.
 - Text limits: `titre` 80 characters, `retenu` and `note` 600, `source` 300.
 - If `import/` already holds an earlier `inspirations.json` the user hasn't imported, add to it rather than overwrite it.

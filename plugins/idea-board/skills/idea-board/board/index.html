@@ -2229,7 +2229,7 @@ async function chargerImport(fichiers){
   imp.msg='';imp.L=[];
   if(!json){imp.msg=t('impPasJson');dessinerImport();return}
   let o;
-  try{o=JSON.parse(await json.text())}catch(e){imp.msg=t('impIllisible',e.message);dessinerImport();return}
+  try{o=JSON.parse((await json.text()).replace(/^\uFEFF/,''))}catch(e){imp.msg=t('impIllisible',e.message);dessinerImport();return}
   const LI=Array.isArray(o)?o:Array.isArray(o&&o.inspirations)?o.inspirations:[];
   const LL=o&&Array.isArray(o.illustrations)?o.illustrations:[];
   if(!LI.length&&!LL.length){imp.msg=t('impPasListe');dessinerImport();return}
